@@ -1,0 +1,529 @@
+.hubt-login-v17,
+.hubt-login-v17 *,
+.hubt-login-v17 *::before,
+.hubt-login-v17 *::after{
+  box-sizing:border-box;
+}
+
+.hubt-login-v17{
+  --login-green:#087d57;
+  --login-green-dark:#04543d;
+  --login-navy:#102b46;
+  min-height:100dvh;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(520px,.92fr);
+  overflow:hidden;
+  background:#f7faf8;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.hubt-login-v17__visual{
+  position:relative;
+  min-height:100dvh;
+  overflow:hidden;
+  color:#fff;
+  isolation:isolate;
+}
+
+.hubt-login-v17__campus{
+  position:absolute;
+  inset:0;
+  z-index:-4;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:saturate(.88) contrast(1.03);
+}
+
+.hubt-login-v17__shade{
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(circle at 86% 14%,rgba(42,224,154,.20),transparent 25%),
+    linear-gradient(125deg,rgba(2,72,51,.96) 0%,rgba(4,91,65,.91) 46%,rgba(5,88,63,.72) 100%);
+}
+
+.hubt-login-v17__mesh{
+  position:absolute;
+  z-index:-2;
+  width:740px;
+  height:740px;
+  right:-310px;
+  top:-260px;
+  border:1px solid rgba(142,255,207,.23);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 80px rgba(87,230,166,.035),
+    0 0 0 170px rgba(87,230,166,.025);
+}
+
+.hubt-login-v17__visual::after{
+  content:'';
+  position:absolute;
+  z-index:-2;
+  left:-170px;
+  bottom:-340px;
+  width:700px;
+  height:700px;
+  border:1px solid rgba(168,255,216,.22);
+  border-radius:50%;
+  box-shadow:0 0 0 95px rgba(125,255,198,.035);
+}
+
+.hubt-login-v17__visual-inner{
+  width:min(720px,calc(100% - 86px));
+  height:100%;
+  min-height:100dvh;
+  margin:0 auto;
+  padding:50px 0 46px;
+  display:flex;
+  flex-direction:column;
+}
+
+.hubt-login-v17__brand{
+  width:max-content;
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#fff;
+  text-decoration:none;
+}
+
+.hubt-login-v17__brand>span{
+  width:72px;
+  height:72px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:22px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 14px 30px rgba(1,40,28,.18);
+}
+
+.hubt-login-v17__brand img{
+  width:64px;
+  height:45px;
+  object-fit:contain;
+}
+
+.hubt-login-v17__brand strong,
+.hubt-login-v17__brand small{
+  display:block;
+}
+
+.hubt-login-v17__brand strong{
+  font-size:25px;
+  line-height:1.05;
+  font-weight:900;
+  letter-spacing:-.6px;
+}
+
+.hubt-login-v17__brand small{
+  margin-top:5px;
+  color:rgba(255,255,255,.76);
+  font-size:11px;
+}
+
+.hubt-login-v17__headline{
+  margin:auto 0;
+  padding:60px 0 40px;
+}
+
+.hubt-login-v17__headline>span{
+  display:block;
+  color:#9ff3c9;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.15em;
+}
+
+.hubt-login-v17__headline h1{
+  margin:17px 0 17px;
+  color:#fff;
+  font-size:clamp(44px,5.1vw,72px);
+  line-height:.98;
+  letter-spacing:-2.7px;
+  font-weight:950;
+}
+
+.hubt-login-v17__headline h1 em{
+  color:#77efb2;
+  font-style:normal;
+}
+
+.hubt-login-v17__headline p{
+  margin:0;
+  max-width:610px;
+  color:rgba(255,255,255,.78);
+  font-size:15px;
+  line-height:1.78;
+}
+
+.hubt-login-v17__quote{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:rgba(255,255,255,.78);
+}
+
+.hubt-login-v17__quote>span{
+  width:42px;
+  height:2px;
+  flex:0 0 42px;
+  background:#f6df50;
+  border-radius:999px;
+}
+
+.hubt-login-v17__quote p{
+  margin:0;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.01em;
+}
+
+.hubt-login-v17__form-side{
+  position:relative;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:54px;
+  background:
+    radial-gradient(circle at 90% 6%,rgba(10,127,88,.08),transparent 22%),
+    radial-gradient(circle at 6% 92%,rgba(54,199,139,.07),transparent 26%),
+    #f9fbfa;
+}
+
+.hubt-login-v17__form-side::before,
+.hubt-login-v17__form-side::after{
+  content:'';
+  position:absolute;
+  pointer-events:none;
+  border:1px solid rgba(9,124,86,.055);
+  border-radius:50%;
+}
+
+.hubt-login-v17__form-side::before{
+  width:330px;
+  height:330px;
+  right:-160px;
+  top:-170px;
+}
+
+.hubt-login-v17__form-side::after{
+  width:420px;
+  height:420px;
+  left:-250px;
+  bottom:-260px;
+}
+
+.hubt-login-v17__home-top{
+  position:absolute;
+  top:34px;
+  right:42px;
+  z-index:3;
+  min-height:38px;
+  padding:0 12px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #dce8e2;
+  border-radius:999px;
+  color:#5a7066;
+  background:rgba(255,255,255,.78);
+  text-decoration:none;
+  font-size:11px;
+  font-weight:800;
+}
+
+.hubt-login-v17__home-top svg{
+  width:15px;
+  height:15px;
+  color:var(--login-green);
+}
+
+.hubt-login-v17__card{
+  position:relative;
+  z-index:2;
+  width:min(520px,100%);
+  padding:46px 46px 28px;
+  border:1px solid #dce7e1;
+  border-radius:30px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 28px 75px rgba(18,60,45,.10);
+  backdrop-filter:blur(14px);
+}
+
+.hubt-login-v17__mobile-brand{
+  display:none;
+}
+
+.hubt-login-v17__eyebrow{
+  display:block;
+  color:var(--login-green);
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.16em;
+}
+
+.hubt-login-v17__card h2{
+  margin:10px 0 10px;
+  color:var(--login-navy);
+  font-size:36px;
+  line-height:1.08;
+  letter-spacing:-1px;
+  font-weight:950;
+}
+
+.hubt-login-v17__subtitle{
+  margin:0;
+  color:#7b8993;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.hubt-login-v17__form{
+  margin-top:28px;
+  display:grid;
+  gap:18px;
+}
+
+.hubt-login-v17__form>label>span{
+  display:block;
+  margin-bottom:7px;
+  color:#1d3449;
+  font-size:12px;
+  font-weight:850;
+}
+
+.hubt-login-v17__input{
+  min-height:56px;
+  padding:0 14px;
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  border:1px solid #dbe5e0;
+  border-radius:15px;
+  background:#fff;
+  transition:.18s ease;
+}
+
+.hubt-login-v17__input:focus-within{
+  border-color:#9bcbb7;
+  box-shadow:0 0 0 4px rgba(8,127,88,.065);
+}
+
+.hubt-login-v17__input>svg{
+  width:18px;
+  color:#80909a;
+}
+
+.hubt-login-v17__input input{
+  min-width:0;
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#183146;
+  font:inherit;
+  font-size:13px;
+}
+
+.hubt-login-v17__input input::placeholder{
+  color:#a2abb1;
+}
+
+.hubt-login-v17__password{
+  width:36px;
+  height:36px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  color:#768791;
+  cursor:pointer;
+}
+
+.hubt-login-v17__password:hover{
+  background:#f1f6f3;
+  color:var(--login-green);
+}
+
+.hubt-login-v17__password svg{
+  width:18px;
+}
+
+.hubt-login-v17__options{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.hubt-login-v17__options>label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#667970;
+  font-size:11px;
+}
+
+.hubt-login-v17__options input{
+  accent-color:var(--login-green);
+}
+
+.hubt-login-v17__options>a{
+  color:var(--login-green);
+  text-decoration:none;
+  font-size:11px;
+  font-weight:850;
+}
+
+.hubt-login-v17__error{
+  padding:11px 12px;
+  border:1px solid #f0caca;
+  border-radius:12px;
+  background:#fff5f5;
+  color:#b23f3f;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.hubt-login-v17__submit{
+  min-height:54px;
+  border:0;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#fff;
+  background:linear-gradient(135deg,#0a8b60,#067350);
+  box-shadow:0 14px 27px rgba(7,119,82,.19);
+  font:inherit;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.18s ease;
+}
+
+.hubt-login-v17__submit:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 17px 31px rgba(7,119,82,.24);
+}
+
+.hubt-login-v17__submit:disabled{
+  opacity:.62;
+  cursor:not-allowed;
+}
+
+.hubt-login-v17__submit svg{
+  width:17px;
+}
+
+.hubt-login-v17__bottom{
+  margin-top:25px;
+  padding-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-top:1px solid #edf1ef;
+  color:#93a099;
+  font-size:9px;
+}
+
+.hubt-login-v17__bottom i{
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#b6c0bb;
+}
+
+@media(max-width:1100px){
+  .hubt-login-v17{
+    grid-template-columns:1fr 520px;
+  }
+
+  .hubt-login-v17__visual-inner{
+    width:calc(100% - 54px);
+  }
+
+  .hubt-login-v17__headline h1{
+    font-size:49px;
+  }
+}
+
+@media(max-width:900px){
+  .hubt-login-v17{
+    grid-template-columns:1fr;
+    min-height:100dvh;
+  }
+
+  .hubt-login-v17__visual{
+    display:none;
+  }
+
+  .hubt-login-v17__form-side{
+    padding:82px 22px 30px;
+  }
+
+  .hubt-login-v17__mobile-brand{
+    margin-bottom:26px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#0a6d4e;
+  }
+
+  .hubt-login-v17__mobile-brand img{
+    width:62px;
+    height:42px;
+    object-fit:contain;
+  }
+
+  .hubt-login-v17__mobile-brand strong{
+    font-size:20px;
+  }
+}
+
+@media(max-width:560px){
+  .hubt-login-v17__form-side{
+    padding:76px 12px 18px;
+    place-items:start center;
+  }
+
+  .hubt-login-v17__home-top{
+    top:20px;
+    right:18px;
+  }
+
+  .hubt-login-v17__card{
+    padding:29px 20px 22px;
+    border-radius:22px;
+  }
+
+  .hubt-login-v17__card h2{
+    font-size:29px;
+  }
+
+  .hubt-login-v17__options{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .hubt-login-v17__bottom{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:5px;
+  }
+
+  .hubt-login-v17__bottom i{
+    display:none;
+  }
+}

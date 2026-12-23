@@ -1,0 +1,43 @@
+.hubt-avatar52{display:inline-block!important;position:relative;isolation:isolate;flex:none;overflow:hidden;border-radius:50%!important;width:42px;height:42px;vertical-align:middle;background-color:#e8f4eb!important;background-repeat:no-repeat!important;box-sizing:border-box;box-shadow:inset 0 0 0 1px #173f3110}
+.hubt-avatar52.av52-chibi,.ps-site .ps-profile-avatar.hubt-avatar52.av52-chibi{background-image:url('../../assets/hubt-chibi-atlas.png')!important;background-size:400% 400%!important;background-position:var(--av52-pos,0% 0%)!important;background-repeat:no-repeat!important}
+.hubt-avatar52.av52-photo{background-image:none!important}
+.hubt-avatar52.av52-photo>img{width:100%!important;height:100%!important;display:block;object-fit:cover;border-radius:50%}
+.ps-profile-avatar.hubt-avatar52{width:44px!important;height:44px!important}
+.admin-avatar.hubt-avatar52{width:38px;height:38px}.admin-avatar.small.hubt-avatar52{width:34px;height:34px}
+.av52-profile-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 22px;padding:21px 26px;background:#fff;border:1px solid #dce6df;border-radius:18px;box-shadow:0 3px 14px #1e43280a}
+.av52-profile-main{display:flex;align-items:center;gap:17px;min-width:0}
+.av52-avatar-button{appearance:none;border:0!important;background:transparent!important;padding:0!important;position:relative;cursor:pointer;flex:none}
+.hubt-avatar52.av52-profile-face{width:84px;height:84px;border:3px solid #e6f3ea}
+.av52-camera{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#087c55;color:#fff;border:2px solid #fff}
+.av52-profile-copy{min-width:0}.av52-profile-copy h2{font-size:21px!important;line-height:1.3;color:#183a2d;margin:0 0 5px;font-weight:650;overflow-wrap:anywhere}.av52-profile-copy p{font-size:14px;color:#697a71;margin:0;line-height:1.5}
+.av52-dialog{padding:0!important;box-sizing:border-box;width:min(600px,calc(100vw - 28px));max-width:600px;max-height:calc(100dvh - 28px);border:1px solid #dce6df!important;border-radius:22px!important;overflow:auto;color:#20372c;background:#fff;box-shadow:0 24px 90px #10251e40;font:inherit;margin:auto;z-index:99999}
+.av52-dialog::backdrop{background:rgba(18,36,30,.46);backdrop-filter:blur(4px)}
+.av52-dialog-body{padding:25px 27px 20px}
+.av52-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:19px;border-bottom:1px solid #edf1ee}
+.av52-dialog-head h2{font-size:23px!important;line-height:1.22;margin:0 0 7px;color:#193a2e;font-weight:700}
+.av52-dialog-head p{font-size:14px;line-height:1.45;color:#687970;margin:0}
+.av52-close{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:10px;background:#f3f6f4;color:#4f675a;cursor:pointer}
+.av52-preview-row{display:flex;align-items:center;gap:20px;padding:22px 0}
+.hubt-avatar52.av52-preview-face{width:104px;height:104px;box-shadow:0 0 0 4px #eaf5ee;flex:none}
+.av52-preview-copy{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.av52-preview-copy strong{font-size:18px;line-height:1.4;color:#183a2d;overflow-wrap:anywhere}.av52-preview-copy>span{font-size:13px;color:#78867f}
+.av52-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.av52-button{display:inline-flex!important;justify-content:center;align-items:center;gap:7px;font:inherit;font-size:13px!important;line-height:1.4;font-weight:600!important;padding:9px 13px!important;border:1px solid #d7e4dc!important;border-radius:10px!important;background:#fff!important;color:#345345!important;cursor:pointer;transition:background .16s,transform .16s}
+.av52-button:hover:not(:disabled){background:#f0f6f2!important;transform:translateY(-1px)}
+.av52-button-primary{background:#0d754d!important;border-color:#0d754d!important;color:#fff!important}
+.av52-button-primary:hover:not(:disabled){background:#08633f!important}
+.av52-button:disabled,.av52-link:disabled,.av52-tile:disabled{opacity:.5;cursor:not-allowed}
+.av52-picker-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 11px}.av52-picker-heading h3{font-size:15px!important;font-weight:650;margin:0;color:#344c40}.av52-picker-heading span{font-size:12px;color:#7b8c82}
+.av52-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.av52-tile{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f8faf8;border:2px solid transparent;padding:3px;border-radius:13px;cursor:pointer;min-width:0;transition:background .18s,border-color .18s,transform .18s}
+.av52-tile .hubt-avatar52{width:100%!important;height:100%!important;aspect-ratio:1;max-width:none}.av52-tile:hover:not(:disabled){background:#eaf5ee;transform:translateY(-2px)}
+.av52-tile.is-selected{border-color:#16834f;background:#e8f5ed}
+.av52-selected{position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#0a7d51;color:#fff;border:2px solid #fff}
+.av52-hint{font-size:12px!important;line-height:1.5;color:#738178;margin:14px 0}
+.av52-alert{background:#fff0ed;color:#a1372d;border:1px solid #f1d5cf;border-radius:9px;padding:10px 12px;margin:9px 0;font-size:13px;line-height:1.5}
+.av52-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #edf1ee;padding-top:16px;margin-top:14px}.av52-footer>div{display:flex;gap:7px}
+.av52-link{display:inline-flex;align-items:center;gap:6px;background:transparent!important;padding:4px!important;border:0!important;color:#527162!important;font:inherit;font-weight:600;font-size:13px!important;cursor:pointer}
+.av52-dialog button:focus-visible,.av52-avatar-button:focus-visible{outline:3px solid #76c49e;outline-offset:2px}
+.av52-spin{animation:av52-spin 1s linear infinite}@keyframes av52-spin{to{transform:rotate(360deg)}}
+@media(max-width:540px){.av52-profile-card{padding:16px;gap:12px;flex-wrap:wrap}.hubt-avatar52.av52-profile-face{width:65px;height:65px}.av52-profile-copy h2{font-size:18px!important}.av52-dialog-body{padding:19px 17px 16px}.av52-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hubt-avatar52.av52-preview-face{width:80px;height:80px}.av52-preview-row{gap:15px;padding:17px 0}.av52-footer{flex-wrap:wrap}.av52-footer>div{margin-left:auto}.av52-dialog-head h2{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.av52-button,.av52-tile{transition:none}.av52-spin{animation:none}}

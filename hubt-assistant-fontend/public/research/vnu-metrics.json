@@ -1,0 +1,217 @@
+{
+  "kind": "VNU_REFERENCE_REAL_LABELS",
+  "institution": "Trường Đại học Giáo dục, ĐHQG Hà Nội",
+  "sourceDoi": "10.17632/23ppcdbmhc.1",
+  "articleDoi": "10.1016/j.dib.2025.111438",
+  "license": "CC BY 4.0",
+  "rows": 2170,
+  "rawSha256": "668bcf4f42417597756a45438d74764a1c93d68a6e184735cf1a141ed981237c",
+  "sklearnVersion": "1.10.0",
+  "seed": 42,
+  "features": [
+    "time_friends",
+    "time_social_media",
+    "time_studying",
+    "learning_adaptation",
+    "study_methods",
+    "university_support",
+    "lecturer_support",
+    "facilities",
+    "lecturer_quality",
+    "class_competition",
+    "peer_influence"
+  ],
+  "distribution": {
+    "GPA": [
+      73,
+      109,
+      1189,
+      692,
+      107
+    ],
+    "TrainingCurriculum": [
+      12,
+      45,
+      465,
+      779,
+      869
+    ]
+  },
+  "tasks": {
+    "GPA": {
+      "target": "GPA",
+      "selected": "RANDOM_FOREST",
+      "splits": {
+        "train": 1388,
+        "validation": 348,
+        "test": 434,
+        "refit": 1736
+      },
+      "validation": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.5861677987456599,
+          "rmse": 0.7726389598764066,
+          "r2": 0.024298593437331206,
+          "accuracy": 54.88505747126437,
+          "macroF1": 18.272450532724505
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.5687942812838398,
+          "rmse": 0.7321360717618268,
+          "r2": 0.12391280295531093,
+          "accuracy": 54.59770114942529,
+          "macroF1": 19.330432376688382
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.5840655326211024,
+          "rmse": 0.7551085881084791,
+          "r2": 0.06807160691589653,
+          "accuracy": 56.60919540229885,
+          "macroF1": 17.923076923076923
+        },
+        "BASELINE": {
+          "mae": 0.6142883169366327,
+          "rmse": 0.7822064277017533,
+          "r2": -1.4932482542251435e-05,
+          "accuracy": 54.88505747126437,
+          "macroF1": 14.17439703153989
+        }
+      },
+      "test": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.5948877025179071,
+          "rmse": 0.771699706247291,
+          "r2": 0.029269529212798573,
+          "accuracy": 52.53456221198156,
+          "macroF1": 16.564106125850813,
+          "trainSeconds": 0.00524849999055732
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.5998747908883457,
+          "rmse": 0.7716229322494156,
+          "r2": 0.029462669501115535,
+          "accuracy": 53.2258064516129,
+          "macroF1": 18.87812340642529,
+          "trainSeconds": 0.5784967000072356
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.6032731783442643,
+          "rmse": 0.7710214512553571,
+          "r2": 0.030975149789654988,
+          "accuracy": 52.30414746543779,
+          "macroF1": 14.51815784134713,
+          "trainSeconds": 0.2181935000116937
+        },
+        "BASELINE": {
+          "mae": 0.6150852640744123,
+          "rmse": 0.7832731057301022,
+          "r2": -6.544672528407958e-05,
+          "accuracy": 54.83870967741935,
+          "macroF1": 14.166666666666666,
+          "trainSeconds": 0.0015666000108467415
+        }
+      },
+      "featureImportance": {
+        "time_friends": -0.004444005066106954,
+        "time_social_media": 0.006373557347156472,
+        "time_studying": 0.014605363708424315,
+        "learning_adaptation": 0.0048148284881461,
+        "study_methods": 0.021782897632327533,
+        "university_support": 0.003557539733867965,
+        "lecturer_support": -0.00045015907436997404,
+        "facilities": -0.0004572714860881649,
+        "lecturer_quality": 0.006642648990580119,
+        "class_competition": -0.0075996058209126666,
+        "peer_influence": -0.0004176309984575688
+      }
+    },
+    "TrainingCurriculum": {
+      "target": "TrainingCurriculum",
+      "selected": "RANDOM_FOREST",
+      "splits": {
+        "train": 1388,
+        "validation": 348,
+        "test": 434,
+        "refit": 1736
+      },
+      "validation": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.43999231464232724,
+          "rmse": 0.623731318190425,
+          "r2": 0.46789853777740187,
+          "accuracy": 68.39080459770115,
+          "macroF1": 59.06837937147659
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.39038053965189834,
+          "rmse": 0.591872322945159,
+          "r2": 0.5208677382663778,
+          "accuracy": 70.6896551724138,
+          "macroF1": 49.3776918214585
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.4298059629662095,
+          "rmse": 0.6046261461469291,
+          "r2": 0.4999963234334357,
+          "accuracy": 68.96551724137932,
+          "macroF1": 59.19625503771921
+        },
+        "BASELINE": {
+          "mae": 0.6980646924376428,
+          "rmse": 0.855068040508398,
+          "r2": -1.6096242423380147e-06,
+          "accuracy": 35.91954022988506,
+          "macroF1": 10.570824524312897
+        }
+      },
+      "test": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.4119188035440274,
+          "rmse": 0.5652301998773731,
+          "r2": 0.5577338011383246,
+          "accuracy": 70.04608294930875,
+          "macroF1": 68.07145447290509,
+          "trainSeconds": 0.004680600002757274
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.37302912522574594,
+          "rmse": 0.5685084001529248,
+          "r2": 0.5525888477012737,
+          "accuracy": 68.89400921658986,
+          "macroF1": 54.68946034839488,
+          "trainSeconds": 0.577702099995804
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.4076610993378988,
+          "rmse": 0.5681877275256834,
+          "r2": 0.5530934384728512,
+          "accuracy": 67.74193548387096,
+          "macroF1": 58.06909688939712,
+          "trainSeconds": 0.22535769999376498
+        },
+        "BASELINE": {
+          "mae": 0.695733079912506,
+          "rmse": 0.8499402003041745,
+          "r2": -2.250762503219761e-05,
+          "accuracy": 35.944700460829495,
+          "macroF1": 10.576271186440678,
+          "trainSeconds": 0.0011882999970111996
+        }
+      },
+      "featureImportance": {
+        "time_friends": 0.002041985850350231,
+        "time_social_media": 0.0015293815096493052,
+        "time_studying": -0.0005666448287051928,
+        "learning_adaptation": 0.0037447813046930095,
+        "study_methods": 0.005109689868311354,
+        "university_support": 0.03182203978332325,
+        "lecturer_support": 0.004683725744829531,
+        "facilities": 0.13150680346681745,
+        "lecturer_quality": 0.10348781885696555,
+        "class_competition": 0.0691588532394318,
+        "peer_influence": 0.006442737982717592
+      }
+    }
+  },
+  "limitations": "Survey GPA band and self-reported curriculum appropriateness, not prior THPT/DISC, not institution HUBT, not actual major compatibility; retrospective association only."
+}

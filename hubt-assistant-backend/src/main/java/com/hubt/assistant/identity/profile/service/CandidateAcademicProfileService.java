@@ -114,6 +114,8 @@ public class CandidateAcademicProfileService {
                 request.foreignLanguageScore()
         );
 
+        profile.setPhysicsScore(request.physicsScore());
+        profile.setChemistryScore(request.chemistryScore());
         profile.setNaturalScienceScore(
                 request.naturalScienceScore()
         );
@@ -190,6 +192,8 @@ public class CandidateAcademicProfileService {
                 profile.getLiteratureScore(),
 
                 profile.getForeignLanguageScore(),
+                profile.getPhysicsScore(),
+                profile.getChemistryScore(),
 
                 profile.getNaturalScienceScore(),
 

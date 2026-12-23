@@ -1,0 +1,11 @@
+target,code,count,source_table
+GPA,1,73,3
+GPA,2,109,3
+GPA,3,1189,3
+GPA,4,692,3
+GPA,5,107,3
+TrainingCurriculum,1,12,2
+TrainingCurriculum,2,45,2
+TrainingCurriculum,3,465,2
+TrainingCurriculum,4,779,2
+TrainingCurriculum,5,869,2

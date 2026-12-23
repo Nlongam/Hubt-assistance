@@ -17,6 +17,8 @@ public record CandidateAcademicProfileResponse(
         BigDecimal literatureScore,
 
         BigDecimal foreignLanguageScore,
+        BigDecimal physicsScore,
+        BigDecimal chemistryScore,
 
         BigDecimal naturalScienceScore,
 

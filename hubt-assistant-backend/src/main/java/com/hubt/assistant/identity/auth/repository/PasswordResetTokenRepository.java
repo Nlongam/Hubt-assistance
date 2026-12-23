@@ -23,6 +23,11 @@ public interface PasswordResetTokenRepository
             String resetTokenHash
     );
 
+    Optional<PasswordResetToken> findTopByUserIdOrderByCreatedAtDesc(UUID userId);
+
+    @Query("SELECT t.user.id FROM PasswordResetToken t WHERE t.resetTokenHash = :hash AND t.usedAt IS NULL")
+    Optional<UUID> findResetUserId(@Param("hash") String hash);
+
     @Modifying
     @Query("""
             UPDATE PasswordResetToken token

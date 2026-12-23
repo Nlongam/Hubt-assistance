@@ -19,6 +19,12 @@ public record UpdateCandidateAcademicProfileRequest(
         @DecimalMax("10.0")
         BigDecimal foreignLanguageScore,
 
+        @DecimalMin("0.0") @DecimalMax("10.0")
+        BigDecimal physicsScore,
+
+        @DecimalMin("0.0") @DecimalMax("10.0")
+        BigDecimal chemistryScore,
+
         @DecimalMin("0.0")
         @DecimalMax("10.0")
         BigDecimal naturalScienceScore,

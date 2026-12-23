@@ -1,0 +1,290 @@
+
+/* HUBT v13 — Announcement modal */
+
+.hubt-announcement-overlay,
+.hubt-announcement-overlay *,
+.hubt-announcement-overlay *::before,
+.hubt-announcement-overlay *::after{
+  box-sizing:border-box;
+}
+
+.hubt-announcement-overlay{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2147483000 !important;
+  width:100vw !important;
+  height:100dvh !important;
+  margin:0 !important;
+  padding:22px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:auto !important;
+  background:rgba(5,27,19,.50) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important;
+  animation:hubt-ann-fade .18s ease both !important;
+}
+
+@keyframes hubt-ann-fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.hubt-announcement-card{
+  position:relative !important;
+  isolation:isolate !important;
+  width:min(790px,calc(100vw - 44px)) !important;
+  min-height:400px !important;
+  margin:auto !important;
+  display:grid !important;
+  grid-template-columns:280px minmax(0,1fr) !important;
+  overflow:hidden !important;
+  border:1px solid rgba(255,255,255,.82) !important;
+  border-radius:30px !important;
+  background:#fff !important;
+  box-shadow:0 36px 120px rgba(4,30,21,.35) !important;
+}
+
+.hubt-announcement-close{
+  position:absolute !important;
+  top:15px !important;
+  right:15px !important;
+  z-index:12 !important;
+  width:38px !important;
+  height:38px !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid #dfe8e3 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.94) !important;
+  color:#52665d !important;
+  cursor:pointer !important;
+}
+
+.hubt-announcement-close svg{
+  width:17px !important;
+}
+
+.hubt-announcement-art{
+  position:relative !important;
+  min-height:400px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+  background:
+    radial-gradient(circle at 20% 18%,rgba(255,223,68,.22),transparent 25%),
+    linear-gradient(145deg,#076f4c,#10a96c) !important;
+}
+
+.hubt-announcement-art::before{
+  content:'' !important;
+  position:absolute !important;
+  width:235px !important;
+  height:235px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  border-radius:50% !important;
+}
+
+.hubt-announcement-art::after{
+  content:'' !important;
+  position:absolute !important;
+  width:176px !important;
+  height:176px !important;
+  border:1px dashed rgba(255,225,67,.48) !important;
+  border-radius:50% !important;
+}
+
+.hubt-announcement-art>img{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:2 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+
+.hubt-announcement-megaphone{
+  position:relative !important;
+  z-index:4 !important;
+  width:122px !important;
+  height:122px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid rgba(255,255,255,.34) !important;
+  border-radius:34px !important;
+  transform:rotate(-6deg) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.08)) !important;
+  color:#fff !important;
+  box-shadow:
+    0 24px 48px rgba(0,41,28,.23),
+    inset 0 0 0 10px rgba(255,255,255,.035) !important;
+}
+
+.hubt-announcement-megaphone svg{
+  width:60px !important;
+  height:60px !important;
+}
+
+.hubt-announcement-star{
+  position:absolute !important;
+  z-index:5 !important;
+  color:#ffe252 !important;
+}
+
+.hubt-announcement-star.star-1{
+  left:50px !important;
+  top:82px !important;
+}
+
+.hubt-announcement-star.star-2{
+  right:42px !important;
+  bottom:88px !important;
+}
+
+.hubt-announcement-content{
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  padding:54px 50px 46px !important;
+  background:
+    radial-gradient(circle at 95% 96%,rgba(255,211,42,.13),transparent 27%),
+    linear-gradient(135deg,#fff,#fcfefc) !important;
+}
+
+.hubt-announcement-label{
+  width:max-content !important;
+  max-width:100% !important;
+  min-height:29px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  padding:0 10px !important;
+  border-radius:999px !important;
+  background:#e7f7ef !important;
+  color:#087a55 !important;
+  font-size:9px !important;
+  font-weight:900 !important;
+}
+
+.hubt-announcement-label svg{
+  width:13px !important;
+}
+
+.hubt-announcement-content h2{
+  margin:16px 0 10px !important;
+  color:#112a43 !important;
+  font-size:30px !important;
+  line-height:1.12 !important;
+  letter-spacing:-.85px !important;
+  font-weight:900 !important;
+}
+
+.hubt-announcement-content>p{
+  margin:0 !important;
+  color:#62756b !important;
+  white-space:pre-wrap !important;
+  font-size:12px !important;
+  line-height:1.7 !important;
+}
+
+.hubt-announcement-until{
+  width:max-content !important;
+  max-width:100% !important;
+  margin-top:17px !important;
+  padding:8px 10px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  border-radius:10px !important;
+  background:#f3f7f5 !important;
+  color:#788981 !important;
+  font-size:9px !important;
+}
+
+.hubt-announcement-until svg{
+  width:14px !important;
+  color:#0a8158 !important;
+}
+
+.hubt-announcement-until strong{
+  color:#455b50 !important;
+}
+
+.hubt-announcement-buttons{
+  margin-top:22px !important;
+  display:flex !important;
+  gap:9px !important;
+  flex-wrap:wrap !important;
+}
+
+.hubt-announcement-buttons button{
+  min-height:44px !important;
+  padding:0 18px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  border-radius:12px !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  cursor:pointer !important;
+}
+
+.hubt-announcement-buttons .primary{
+  border:0 !important;
+  background:#087c55 !important;
+  color:#fff !important;
+  box-shadow:0 12px 24px rgba(8,124,85,.18) !important;
+}
+
+.hubt-announcement-buttons .secondary{
+  border:1px solid #d8e4de !important;
+  background:#fff !important;
+  color:#52675d !important;
+}
+
+.hubt-announcement-card.type-warning .hubt-announcement-art{
+  background:linear-gradient(145deg,#b97b0b,#efb625) !important;
+}
+
+.hubt-announcement-card.type-event .hubt-announcement-art{
+  background:linear-gradient(145deg,#5042bb,#7b68f1) !important;
+}
+
+.hubt-announcement-card.type-system .hubt-announcement-art{
+  background:linear-gradient(145deg,#2e566a,#477d91) !important;
+}
+
+@media(max-width:720px){
+  .hubt-announcement-overlay{
+    place-items:end center !important;
+    padding:10px !important;
+  }
+
+  .hubt-announcement-card{
+    width:100% !important;
+    max-height:calc(100dvh - 20px) !important;
+    min-height:0 !important;
+    grid-template-columns:1fr !important;
+    overflow:auto !important;
+    border-radius:24px !important;
+  }
+
+  .hubt-announcement-art{
+    min-height:170px !important;
+  }
+
+  .hubt-announcement-content{
+    padding:26px 20px 24px !important;
+  }
+
+  .hubt-announcement-content h2{
+    font-size:23px !important;
+  }
+
+  .hubt-announcement-buttons button{
+    flex:1 1 140px !important;
+  }
+}

@@ -1,0 +1,5 @@
+# Local AI secrets
+start-backend-tinyfish.ps1
+.env
+.env.local
+*.secret.ps1

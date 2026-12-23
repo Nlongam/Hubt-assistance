@@ -1,0 +1,324 @@
+
+/* ==========================================================
+   HUBT v12 — PUBLIC ANNOUNCEMENT MODAL
+   Directly imported by PublicAnnouncementModal.jsx.
+   The component is rendered with React Portal into <body>.
+   ========================================================== */
+
+.public-announcement-backdrop,
+.public-announcement-backdrop *,
+.public-announcement-backdrop *::before,
+.public-announcement-backdrop *::after{
+  box-sizing:border-box;
+}
+
+.public-announcement-backdrop{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2147483000 !important;
+  width:100vw !important;
+  height:100dvh !important;
+  margin:0 !important;
+  padding:24px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:auto !important;
+  background:rgba(6,30,21,.48) !important;
+  backdrop-filter:blur(9px) saturate(.9) !important;
+  -webkit-backdrop-filter:blur(9px) saturate(.9) !important;
+  animation:hubt-modal-fade-v12 .18s ease both !important;
+}
+
+@keyframes hubt-modal-fade-v12{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.public-announcement-modal{
+  position:relative !important;
+  isolation:isolate !important;
+  width:min(780px,calc(100vw - 48px)) !important;
+  min-height:390px !important;
+  margin:auto !important;
+  display:grid !important;
+  grid-template-columns:270px minmax(0,1fr) !important;
+  overflow:hidden !important;
+  border:1px solid rgba(255,255,255,.82) !important;
+  border-radius:28px !important;
+  background:#fff !important;
+  box-shadow:0 36px 110px rgba(3,30,20,.34) !important;
+  animation:hubt-modal-rise-v12 .2s ease both !important;
+}
+
+@keyframes hubt-modal-rise-v12{
+  from{
+    opacity:0;
+    transform:translateY(20px) scale(.975)
+  }
+  to{
+    opacity:1;
+    transform:none
+  }
+}
+
+.public-announcement-close{
+  position:absolute !important;
+  top:15px !important;
+  right:15px !important;
+  z-index:20 !important;
+  width:38px !important;
+  height:38px !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid #dfe8e3 !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.94) !important;
+  color:#52675d !important;
+  box-shadow:0 5px 14px rgba(18,55,42,.08) !important;
+  cursor:pointer !important;
+}
+
+.public-announcement-close:hover{
+  background:#f4f8f6 !important;
+}
+
+.public-announcement-close svg{
+  width:17px !important;
+  height:17px !important;
+}
+
+.public-announcement-visual{
+  position:relative !important;
+  z-index:2 !important;
+  min-height:390px !important;
+  display:grid !important;
+  place-items:center !important;
+  overflow:hidden !important;
+  background:
+    radial-gradient(circle at 28% 20%,rgba(255,229,83,.20),transparent 22%),
+    linear-gradient(145deg,#076f4c,#10aa6c) !important;
+}
+
+.public-announcement-visual::before{
+  content:'' !important;
+  position:absolute !important;
+  width:230px !important;
+  height:230px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  border-radius:50% !important;
+}
+
+.public-announcement-visual::after{
+  content:'' !important;
+  position:absolute !important;
+  width:174px !important;
+  height:174px !important;
+  border:1px dashed rgba(255,229,72,.50) !important;
+  border-radius:50% !important;
+  animation:hubt-modal-orbit-v12 18s linear infinite !important;
+}
+
+@keyframes hubt-modal-orbit-v12{
+  to{transform:rotate(360deg)}
+}
+
+.public-announcement-visual>img{
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+
+.public-announcement-mega{
+  position:relative !important;
+  z-index:5 !important;
+  width:120px !important;
+  height:120px !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid rgba(255,255,255,.34) !important;
+  border-radius:34px !important;
+  transform:rotate(-6deg) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.08)) !important;
+  color:#fff !important;
+  box-shadow:
+    0 24px 48px rgba(0,40,27,.23),
+    inset 0 0 0 10px rgba(255,255,255,.035) !important;
+}
+
+.public-announcement-mega svg{
+  width:59px !important;
+  height:59px !important;
+  stroke-width:1.55 !important;
+}
+
+.public-announcement-spark{
+  position:absolute !important;
+  z-index:6 !important;
+  color:#ffe251 !important;
+}
+
+.public-announcement-spark.s1{
+  left:50px !important;
+  top:82px !important;
+}
+
+.public-announcement-spark.s2{
+  right:42px !important;
+  bottom:88px !important;
+}
+
+.public-announcement-copy{
+  position:relative !important;
+  z-index:4 !important;
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  padding:54px 50px 46px !important;
+  background:
+    radial-gradient(circle at 95% 96%,rgba(255,212,44,.12),transparent 27%),
+    linear-gradient(135deg,#fff,#fcfefc) !important;
+}
+
+.public-announcement-badge{
+  width:max-content !important;
+  max-width:100% !important;
+  min-height:29px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  padding:0 10px !important;
+  border-radius:999px !important;
+  background:#e8f7ef !important;
+  color:#087a55 !important;
+  font-size:9px !important;
+  font-weight:900 !important;
+}
+
+.public-announcement-badge svg{
+  width:13px !important;
+}
+
+.public-announcement-copy h2{
+  margin:16px 0 10px !important;
+  color:#112a44 !important;
+  font-size:30px !important;
+  line-height:1.12 !important;
+  letter-spacing:-.85px !important;
+  font-weight:900 !important;
+}
+
+.public-announcement-copy>p{
+  margin:0 !important;
+  color:#61756b !important;
+  white-space:pre-wrap !important;
+  font-size:12px !important;
+  line-height:1.7 !important;
+}
+
+.public-announcement-time{
+  width:max-content !important;
+  max-width:100% !important;
+  margin-top:17px !important;
+  padding:8px 10px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  border-radius:10px !important;
+  background:#f3f7f5 !important;
+  color:#7b8a83 !important;
+  font-size:9px !important;
+}
+
+.public-announcement-time svg{
+  width:14px !important;
+  color:#0a8158 !important;
+}
+
+.public-announcement-actions{
+  margin-top:22px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  flex-wrap:wrap !important;
+}
+
+.public-announcement-actions button{
+  min-height:44px !important;
+  padding:0 18px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  border-radius:12px !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  cursor:pointer !important;
+}
+
+.public-announcement-actions .primary{
+  border:0 !important;
+  background:#087c55 !important;
+  color:#fff !important;
+  box-shadow:0 12px 24px rgba(8,124,85,.18) !important;
+}
+
+.public-announcement-actions .secondary{
+  border:1px solid #d8e4de !important;
+  background:#fff !important;
+  color:#52675d !important;
+}
+
+/* type themes */
+.public-announcement-modal.type-warning .public-announcement-visual{
+  background:linear-gradient(145deg,#b97b0b,#efb625) !important;
+}
+
+.public-announcement-modal.type-event .public-announcement-visual{
+  background:linear-gradient(145deg,#5042bb,#7b68f1) !important;
+}
+
+.public-announcement-modal.type-system .public-announcement-visual{
+  background:linear-gradient(145deg,#2e566a,#477d91) !important;
+}
+
+.public-announcement-modal.type-admission .public-announcement-visual{
+  background:linear-gradient(145deg,#07744f,#12aa6e) !important;
+}
+
+/* responsive */
+@media(max-width:720px){
+  .public-announcement-backdrop{
+    place-items:end center !important;
+    padding:10px !important;
+  }
+
+  .public-announcement-modal{
+    width:100% !important;
+    max-height:calc(100dvh - 20px) !important;
+    min-height:0 !important;
+    grid-template-columns:1fr !important;
+    overflow:auto !important;
+    border-radius:24px !important;
+  }
+
+  .public-announcement-visual{
+    min-height:170px !important;
+  }
+
+  .public-announcement-copy{
+    padding:26px 20px 24px !important;
+  }
+
+  .public-announcement-copy h2{
+    font-size:23px !important;
+  }
+
+  .public-announcement-actions button{
+    flex:1 1 140px !important;
+  }
+}

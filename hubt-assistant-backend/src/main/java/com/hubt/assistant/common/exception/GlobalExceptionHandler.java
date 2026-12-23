@@ -90,6 +90,30 @@ public class GlobalExceptionHandler {
                 );
     }
 
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<ApiErrorResponse> handleStatus(org.springframework.web.server.ResponseStatusException ex) {
+        return ResponseEntity.status(ex.getStatusCode()).body(new ApiErrorResponse(
+                false, "REQUEST_ERROR", ex.getReason() == null ? "Yêu cầu không hợp lệ" : ex.getReason(),
+                Map.of(), Instant.now()));
+    }
+
+    @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
+    public ResponseEntity<ApiErrorResponse> handleInvalid(RuntimeException ex) {
+        return ResponseEntity.badRequest().body(new ApiErrorResponse(
+                false, "INVALID_REQUEST", ex.getMessage(), Map.of(), Instant.now()));
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ApiErrorResponse> handleBusiness(BusinessException ex) {
+        HttpStatus status = switch (ex.getCode()) {
+            case "MAIL_UNAVAILABLE" -> HttpStatus.SERVICE_UNAVAILABLE;
+            case "RESET_RATE_LIMIT" -> HttpStatus.TOO_MANY_REQUESTS;
+            default -> HttpStatus.BAD_REQUEST;
+        };
+        return ResponseEntity.status(status).body(new ApiErrorResponse(
+                false, ex.getCode(), ex.getMessage(), Map.of(), Instant.now()));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleException(
             Exception ex
@@ -101,7 +125,7 @@ public class GlobalExceptionHandler {
                         new ApiErrorResponse(
                                 false,
                                 "INTERNAL_SERVER_ERROR",
-                                ex.getMessage(),
+                                "Hệ thống gặp lỗi. Vui lòng thử lại hoặc liên hệ quản trị viên.",
                                 Map.of(),
                                 Instant.now()
                         )
