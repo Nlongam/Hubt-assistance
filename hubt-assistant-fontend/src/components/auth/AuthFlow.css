@@ -9,8 +9,8 @@
 .hauth-visual{position:sticky;top:0;height:100vh;height:100dvh;min-height:680px;display:flex;flex-direction:column;justify-content:space-between;padding:42px clamp(28px,4vw,80px) 35px;background-color:#064d41;background-size:cover;background-position:center;color:#fff;overflow:hidden}
 .hauth-visual::after{content:"";position:absolute;pointer-events:none;right:-220px;top:-260px;width:650px;height:650px;border:1px solid #dbfff02d;border-radius:50%;box-shadow:0 0 0 58px #e1fae809,0 0 0 120px #e1fae807;z-index:-1}
 .hauth-brand{display:flex;align-items:center;gap:14px;color:white!important;text-decoration:none!important;position:relative}
-.hauth-logo{background:#fff;border:1px solid #eaf3eb;display:grid;place-items:center;width:65px;height:65px;border-radius:17px;flex-shrink:0}
-.hauth-logo img{width:82%;height:82%;object-fit:contain}
+.hauth-logo{background:#fff;border:1px solid #eaf3eb;display:grid;place-items:center;width:65px;height:65px;border-radius:17px;flex-shrink:0;padding:7px}
+.hauth-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .hauth-brand strong{display:block;font-size:23px;letter-spacing:-.035em;font-weight:750}
 .hauth-brand small{color:#d5ede5;font-size:11.5px;display:block}
 .hauth-visual-inner{max-width:620px;animation:hauth-in .65s ease both;margin:25px 0}
@@ -36,7 +36,7 @@
 .hauth-tabs a{display:flex;justify-content:center;align-items:center;border-radius:9px;padding:10px;color:#5a7068;font-weight:650;font-size:14px;text-decoration:none}
 .hauth-tabs a.active{background:#fff;box-shadow:0 1px 5px #163e2a12;color:#08795d}
 .hauth-heading {margin:0 0 25px;animation:hauth-in .35s ease both}
-.hauth-heading h2,.hauth-success h2{font-size:clamp(29px,2.5vw,44px);letter-spacing:-.045em;line-height:1.18;margin:0 0 10px;font-weight:760;color:var(--ink)}
+.hauth-heading h1,.hauth-heading h2,.hauth-success h2{font-size:clamp(28px,2.4vw,40px);letter-spacing:-.04em;line-height:1.18;margin:0 0 10px;font-weight:760;color:var(--ink)}
 .hauth-heading p,.hauth-success p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.7;overflow-wrap:anywhere}
 .hauth-form{display:grid;gap:16px}
 .hauth-field{display:block;font-size:13px;font-weight:650;color:var(--ink)}
@@ -99,3 +99,16 @@
 .hauth-register-button{min-height:49px;border:1px solid #93cbb6;background:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:700;border-radius:11px;color:var(--green);transition:background .18s,border-color .18s}
 .hauth-register-button:hover{background:#e6f4ed;border-color:var(--green);text-decoration:none!important}
 .hauth-tabs a:not(.active):hover{background:#f7faf8;color:var(--green)}
+/* Role selection cards on RegisterPage */
+.hauth-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.hauth-role-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff;text-align:left;transition:border-color .18s,background .18s,box-shadow .18s;color:var(--ink)}
+.hauth-role-card:hover{border-color:#72c0a5;background:#f4faf7}
+.hauth-role-card.active{border-color:var(--green);background:#ebf7f2;box-shadow:0 0 0 3px #08795d18}
+.hauth-role-card-head{display:flex;align-items:center;gap:8px;width:100%;font-weight:700;font-size:14px;color:var(--ink)}
+.hauth-role-card.active .hauth-role-card-head{color:var(--deep)}
+.hauth-role-card small{font-size:12px;line-height:1.45;color:var(--muted)}
+.hauth-select{width:100%;min-height:48px;border:1px solid var(--border);border-radius:11px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.hauth-select:focus{outline:none;border-color:#20a67b;box-shadow:0 0 0 4px #16916e12}
+.hauth-req{color:#b42318;margin-left:2px}
+.hauth-terms{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+@media(max-width:520px){.hauth-roles{grid-template-columns:1fr}}

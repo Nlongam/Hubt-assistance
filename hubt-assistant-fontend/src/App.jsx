@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './admin-modules.css'
 import './styles.css'
 import './public-site.css'
@@ -37,8 +38,34 @@ import DiscAdminPage from './pages/DiscAdminPage'
 import './HubtTheme.v46.css'
 import './WorkspaceLayout.v53.css'
 
+function RouteTitle(){
+ const {pathname}=useLocation()
+ useEffect(()=>{
+  const titles=[
+   ['/admin','Quản trị hệ thống · HUBT Assistant'],
+   ['/candidate/profile','Hồ sơ chuẩn tuyển sinh · HUBT Assistant'],
+   ['/candidate/academic','Hồ sơ học tập THPT · HUBT Assistant'],
+   ['/candidate/interests','Sở thích & định hướng · HUBT Assistant'],
+   ['/candidate/disc','Trắc nghiệm DISC · HUBT Assistant'],
+   ['/candidate/recommendations','Gợi ý ngành HUBT-5P · HUBT Assistant'],
+   ['/candidate/research','Nghiên cứu ML & HUBT-5P · HUBT Assistant'],
+   ['/candidate/ai-chat','Trợ lý tuyển sinh AI · HUBT Assistant'],
+   ['/candidate','Cổng hướng nghiệp · HUBT Assistant'],
+   ['/admissions','Tra cứu tuyển sinh K31 2026 · HUBT Assistant'],
+   ['/majors/','Chi tiết ngành đào tạo · HUBT Assistant'],
+   ['/majors','Danh mục 26 ngành học HUBT · HUBT Assistant'],
+   ['/login','Đăng nhập · HUBT Assistant'],
+   ['/register','Đăng ký tài khoản · HUBT Assistant'],
+   ['/forgot-password','Khôi phục mật khẩu · HUBT Assistant'],
+  ]
+  const hit=titles.find(([prefix])=>pathname.startsWith(prefix))
+  document.title=hit?hit[1]:'HUBT Assistant — Tư vấn tuyển sinh & Định hướng ngành học'
+ },[pathname])
+ return null
+}
+
 export default function App(){
- return <Routes>
+ return <><RouteTitle/><Routes>
   <Route element={<PublicLayout/>}>
    <Route index element={<HomePage/>}/>
    <Route path="/admissions" element={<PublicAdmissionsPage/>}/>
@@ -77,5 +104,5 @@ export default function App(){
    <Route path="/admin/system" element={<SystemPage/>}/>
   </Route>
   <Route path="*" element={<Navigate to="/" replace/>}/>
- </Routes>
+ </Routes></>
 }

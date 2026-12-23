@@ -86,16 +86,25 @@ export function AuthProvider({ children }) {
     clearAuth()
   }, [clearAuth])
 
-  const value = useMemo(() => ({
-    user,
-    initializing,
-    isAuthenticated: Boolean(user && getAccessToken()),
-    isAdmin: hasSystemAdminRole(user?.roles),
-    isCandidate: normalizeRoles(user?.roles).includes('CANDIDATE'),
-    login,
-    logout,
-    refreshUser: hydrate,
-  }), [user, initializing, login, logout, hydrate])
+  const value = useMemo(() => {
+    const roles = normalizeRoles(user?.roles)
+    const isAdmin = hasSystemAdminRole(roles)
+    const isCandidate = roles.includes('CANDIDATE')
+    const isParent = roles.includes('PARENT')
+    return {
+      user,
+      initializing,
+      isAuthenticated: Boolean(user && getAccessToken()),
+      isAdmin,
+      isCandidate,
+      isParent,
+      isPortalUser: isCandidate || isParent,
+      accountRole: isParent && !isCandidate ? 'PARENT' : isCandidate ? 'CANDIDATE' : isAdmin ? 'SYSTEM_ADMIN' : 'GUEST',
+      login,
+      logout,
+      refreshUser: hydrate,
+    }
+  }, [user, initializing, login, logout, hydrate])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

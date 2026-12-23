@@ -1,0 +1,1158 @@
+﻿=== CAU TRUC
+.gitignore
+package-lock.json
+README.md
+hubt-assistant-backend\.gitignore
+hubt-assistant-backend\.gitignore.snippet.txt
+hubt-assistant-backend\pom.xml
+hubt-assistant-backend\start-backend-tinyfish.ps1
+hubt-assistant-backend\src\main\java\com\hubt\assistant\HubtAssistantApplication.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\ai\controller\AdminAiStatisticsController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\ai\service\AdminAiStatisticsService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\announcement\controller\AdminAnnouncementController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\announcement\controller\PublicAnnouncementController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\announcement\service\AnnouncementService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\dashboard\controller\AdminDashboardController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\dashboard\service\AdminDashboardService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\majorhome\controller\MajorHomeDisplayController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\majorhome\service\MajorHomeDisplayService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\manage\controller\AdminManagementController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\manage\service\AdminManagementService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\matching\AdminMatchingProfileController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\research\ResearchController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\statistics\controller\AdminRecommendationStatisticsController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admin\statistics\service\AdminRecommendationStatisticsService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\controller\AdminSubjectCombinationController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\controller\PublicSubjectCombinationController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\dto\request\CreateSubjectCombinationRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\dto\request\SubjectCombinationItemRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\dto\request\UpdateSubjectCombinationRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\dto\response\SubjectCombinationItemResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\dto\response\SubjectCombinationResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\entity\SubjectCombination.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\entity\SubjectCombinationItem.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\entity\SubjectCombinationItemId.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\repository\SubjectCombinationItemRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\repository\SubjectCombinationRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\combination\service\SubjectCombinationService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\controller\AdminMajorCutoffController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\controller\PublicMajorCutoffController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\dto\request\CreateMajorCutoffRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\dto\request\UpdateMajorCutoffRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\dto\request\UpdateMajorCutoffStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\dto\response\MajorCutoffResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\entity\MajorCutoff.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\entity\MajorCutoffStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\repository\MajorCutoffRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\service\MajorCutoffService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\cutoff\specification\MajorCutoffSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\controller\AdminMajorSubjectComboController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\controller\PublicMajorSubjectComboController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\dto\request\CreateMajorSubjectComboRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\dto\request\UpdateMajorSubjectComboRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\dto\request\UpdateMajorSubjectComboStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\dto\response\MajorSubjectComboResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\entity\MajorSubjectCombo.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\entity\MajorSubjectComboStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\repository\MajorSubjectComboRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\majorcombo\service\MajorSubjectComboService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\controller\AdminAdmissionMethodController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\controller\PublicAdmissionMethodController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\dto\request\CreateAdmissionMethodRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\dto\request\UpdateAdmissionMethodRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\dto\request\UpdateAdmissionMethodStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\dto\response\AdmissionMethodResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\entity\AdmissionMethod.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\entity\AdmissionMethodStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\repository\AdmissionMethodRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\service\AdmissionMethodService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\method\specification\AdmissionMethodSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\controller\AdminMajorAdmissionPlanController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\controller\PublicMajorAdmissionPlanController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\dto\request\CreateMajorAdmissionPlanRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\dto\request\UpdateApplicationOpenRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\dto\request\UpdateMajorAdmissionPlanRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\dto\response\MajorAdmissionPlanResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\entity\MajorAdmissionPlan.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\repository\MajorAdmissionPlanRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\service\MajorAdmissionPlanService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\plan\specification\MajorAdmissionPlanSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\controller\AdminMajorAdmissionMethodController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\controller\PublicMajorAdmissionMethodController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\dto\request\CreateMajorAdmissionMethodRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\dto\request\UpdateMajorAdmissionMethodRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\dto\request\UpdateMajorAdmissionMethodStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\dto\response\MajorAdmissionMethodResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\entity\MajorAdmissionMethod.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\entity\MajorAdmissionMethodStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\repository\MajorAdmissionMethodRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\service\MajorAdmissionMethodService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\planmethod\specification\MajorAdmissionMethodSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\controller\PublicAdmissionController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\dto\PublicAdmissionComboResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\dto\PublicAdmissionMethodResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\dto\PublicAdmissionOverviewResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\dto\PublicAdmissionPlanResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\dto\PublicAdmissionSearchResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\service\PublicAdmissionSearchService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\service\PublicAdmissionService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\publicapi\specification\PublicAdmissionSearchSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\controller\AdminAdmissionRoundController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\controller\PublicAdmissionRoundController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\dto\request\CreateAdmissionRoundRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\dto\request\UpdateAdmissionRoundRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\dto\request\UpdateAdmissionRoundStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\dto\response\AdmissionRoundResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\entity\AdmissionRound.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\entity\AdmissionRoundStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\repository\AdmissionRoundRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\service\AdmissionRoundService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\round\specification\AdmissionRoundSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\controller\AdminSubjectController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\controller\PublicSubjectController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\dto\request\CreateSubjectRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\dto\request\UpdateSubjectRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\dto\response\SubjectResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\entity\Subject.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\repository\SubjectRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\service\SubjectService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\subject\specification\SubjectSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\controller\AdminAdmissionYearController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\controller\PublicAdmissionYearController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\dto\request\CreateAdmissionYearRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\dto\request\UpdateAdmissionYearRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\dto\request\UpdateAdmissionYearStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\dto\response\AdmissionYearResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\entity\AdmissionYear.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\entity\AdmissionYearStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\repository\AdmissionYearRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\service\AdmissionYearService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\admission\year\specification\AdmissionYearSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\disc\controller\CandidateDiscController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\disc\dto\DiscAnswerRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\disc\service\CandidateDiscService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\portal\controller\CandidatePortalProfileController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\recommendation\controller\CandidateRecommendationController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\recommendation\service\CandidateRecommendationService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\recommendation\service\MatchingMath.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\recommendation\service\PortableModelService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\candidate\recommendation\service\ReferenceMatching.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\ai\AiGateway.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\ai\FallbackAiGateway.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\ai\HubtDataAiGateway.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\controller\ChatController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\controller\ChatHistoryController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\dto\SendMessageRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\entity\ChatMessage.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\entity\ChatSession.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\repository\ChatMessageRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\repository\ChatSessionRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\service\ChatContextService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\chat\service\ChatService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\api\ApiErrorResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\api\ApiResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\api\PageResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\api\PublicController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\exception\BusinessException.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\exception\ConflictException.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\exception\GlobalExceptionHandler.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\exception\ResourceNotFoundException.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\common\security\CurrentUserResolver.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\AsyncConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\CorsConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\JacksonConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\JpaConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\OpenApiConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\configuration\WebSocketConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\hardening\config\Phase10Checklist.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\hardening\controller\SystemHealthController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\controller\AuthController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\ChangePasswordRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\ForgotPasswordRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\LoginRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\LogoutRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\RefreshTokenRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\RegisterRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\ResetPasswordRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\request\VerifyResetOtpRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\response\AuthResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\response\CurrentUserResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\response\RegisterResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\dto\response\VerifyResetOtpResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\entity\PasswordResetToken.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\entity\RefreshToken.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\repository\PasswordResetTokenRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\repository\RefreshTokenRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\service\AuthService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\service\PasswordResetService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\auth\service\RefreshTokenService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\permission\entity\Permission.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\permission\entity\RolePermission.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\permission\entity\RolePermissionId.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\permission\repository\PermissionRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\permission\repository\RolePermissionRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\controller\AdminCandidateController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\controller\CandidateAcademicProfileController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\controller\CandidateInterestController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\controller\CandidateProfileController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\AdminCandidateFilter.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\CreateCandidateInterestRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\UpdateCandidateAcademicProfileRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\UpdateCandidateInterestRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\UpdateCandidateProfileRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\request\UpdateCandidateStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\AdminCandidateDetailResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\AdminCandidateSummaryResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\AvatarUploadResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\CandidateAcademicProfileResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\CandidateInterestResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\CandidateProfileResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\dto\response\ProfileCompletionResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\entity\CandidateAcademicProfile.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\entity\CandidateInterest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\entity\CandidateProfile.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\entity\InterestLevel.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\repository\CandidateAcademicProfileRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\repository\CandidateInterestRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\repository\CandidateProfileRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\service\AdminCandidateService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\service\CandidateAcademicProfileService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\service\CandidateCodeGenerator.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\service\CandidateInterestService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\service\CandidateProfileService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\profile\specification\CandidateProfileSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\role\entity\Role.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\role\entity\UserRole.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\role\repository\RoleRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\role\repository\UserRoleRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\user\controller\AccountAvatarController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\user\entity\AccountStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\user\entity\GenderType.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\user\entity\User.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\identity\user\repository\UserRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\notification\controller\NotificationController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\notification\email\PasswordResetMailService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\notification\entity\Notification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\notification\repository\NotificationRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\notification\service\NotificationService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\controller\AdminFacultyController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\controller\PublicFacultyController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\dto\request\CreateFacultyRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\dto\request\UpdateFacultyRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\dto\request\UpdateFacultyStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\dto\response\FacultyResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\entity\Faculty.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\entity\FacultyStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\repository\FacultyRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\service\FacultyService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\faculty\specification\FacultySpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\controller\AdminMajorController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\controller\PublicMajorController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\dto\request\CreateMajorRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\dto\request\UpdateMajorRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\dto\request\UpdateMajorStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\dto\response\MajorResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\entity\DegreeLevel.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\entity\Major.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\entity\MajorStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\repository\MajorRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\service\MajorService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\major\specification\MajorSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\controller\AdminProgramController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\controller\PublicProgramController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\dto\request\CreateProgramRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\dto\request\UpdateProgramRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\dto\request\UpdateProgramStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\dto\response\ProgramResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\entity\Program.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\entity\ProgramStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\repository\ProgramRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\service\ProgramService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\program\specification\ProgramSpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\controller\AdminUniversityController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\controller\PublicUniversityController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\dto\request\CreateUniversityRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\dto\request\UpdateUniversityRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\dto\request\UpdateUniversityStatusRequest.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\dto\response\UniversityResponse.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\entity\University.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\entity\UniversityStatus.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\repository\UniversityRepository.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\service\UniversityService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\organization\university\specification\UniversitySpecification.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publiccatalog\controller\PublicMajorCatalogController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publiccatalog\service\OfficialCatalogImport.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publiccatalog\service\OfficialHubtCatalog.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publiccatalog\service\PublicMajorCatalogService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publichome\controller\PublicHomeController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publichome\controller\PublicOfficialNewsController.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\publichome\service\PublicHomeService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\config\SecurityConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\handler\RestAccessDeniedHandler.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\handler\RestAuthenticationEntryPoint.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\jwt\JwtAuthenticationFilter.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\jwt\JwtProperties.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\jwt\JwtTokenProvider.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\permission\PermissionEvaluator.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\principal\CurrentUser.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\principal\CustomUserDetailsService.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\token\OtpGenerator.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\security\token\SecureTokenGenerator.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\storage\config\StorageConfiguration.java
+hubt-assistant-backend\src\main\java\com\hubt\assistant\storage\service\LocalFileStorageService.java
+hubt-assistant-backend\src\main\resources\application.properties
+hubt-assistant-backend\src\main\resources\catalog\hubt-2026.tsv
+hubt-assistant-backend\src\main\resources\db\hubt_assistant.sql
+hubt-assistant-backend\src\main\resources\research\demo-metrics.json
+hubt-assistant-backend\src\main\resources\research\demo-model.json
+hubt-assistant-backend\src\main\resources\research\ingestion.json
+hubt-assistant-backend\src\main\resources\research\public-metrics.json
+hubt-assistant-backend\src\test\java\com\hubt\assistant\admin\research\ResearchControllerTest.java
+hubt-assistant-backend\src\test\java\com\hubt\assistant\candidate\recommendation\service\MatchingMathTest.java
+hubt-assistant-fontend\.env
+hubt-assistant-fontend\.gitignore
+hubt-assistant-fontend\index.html
+hubt-assistant-fontend\package-lock.json
+hubt-assistant-fontend\package.json
+hubt-assistant-fontend\README.md
+hubt-assistant-fontend\vite.config.js
+hubt-assistant-fontend\docs\BACKEND_MAPPING.md
+hubt-assistant-fontend\docs\reference-dashboard.png
+hubt-assistant-fontend\docs\TEST_FLOW.md
+hubt-assistant-fontend\public\research\vnu-metrics.json
+hubt-assistant-fontend\src\admin-modules.css
+hubt-assistant-fontend\src\App.jsx
+hubt-assistant-fontend\src\HubtTheme.v46.css
+hubt-assistant-fontend\src\main.jsx
+hubt-assistant-fontend\src\public-home.css
+hubt-assistant-fontend\src\public-site.css
+hubt-assistant-fontend\src\styles.css
+hubt-assistant-fontend\src\WorkspaceLayout.v53.css
+hubt-assistant-fontend\src\assets\hubt-bot.svg
+hubt-assistant-fontend\src\assets\hubt-campus-hero.svg
+hubt-assistant-fontend\src\assets\hubt-chibi-atlas.png
+hubt-assistant-fontend\src\assets\hubt-home-campus.jpg
+hubt-assistant-fontend\src\assets\hubt-logo.png
+hubt-assistant-fontend\src\assets\major-business.svg
+hubt-assistant-fontend\src\assets\major-it.svg
+hubt-assistant-fontend\src\assets\major-law.svg
+hubt-assistant-fontend\src\assets\major-pharmacy.svg
+hubt-assistant-fontend\src\assets\fonts\Inter-400.ttf
+hubt-assistant-fontend\src\assets\fonts\Inter-700.ttf
+hubt-assistant-fontend\src\assets\fonts\Inter-OFL.txt
+hubt-assistant-fontend\src\assets\home-v45\campus.webp
+hubt-assistant-fontend\src\assets\home-v45\major-thumbnails.webp
+hubt-assistant-fontend\src\components\AdmissionFactsV54.css
+hubt-assistant-fontend\src\components\AdmissionFactsV54.jsx
+hubt-assistant-fontend\src\components\admin\AdminModal.jsx
+hubt-assistant-fontend\src\components\admin\AdminPageHeader.jsx
+hubt-assistant-fontend\src\components\admin\AdminPagination.jsx
+hubt-assistant-fontend\src\components\admin\AdminStatCard.jsx
+hubt-assistant-fontend\src\components\admin\AdminTable.jsx
+hubt-assistant-fontend\src\components\admin\AdminToolbar.jsx
+hubt-assistant-fontend\src\components\admin\BackendNotice.jsx
+hubt-assistant-fontend\src\components\admin\ConfirmDialog.jsx
+hubt-assistant-fontend\src\components\admin\StatusPill.jsx
+hubt-assistant-fontend\src\components\auth\AuthFlow.css
+hubt-assistant-fontend\src\components\auth\AuthShell.jsx
+hubt-assistant-fontend\src\components\auth\ProtectedRoute.jsx
+hubt-assistant-fontend\src\components\auth\RoleGate.css
+hubt-assistant-fontend\src\components\avatar\AccountAvatar.jsx
+hubt-assistant-fontend\src\components\avatar\Avatar.v52.css
+hubt-assistant-fontend\src\components\avatar\AvatarEditor.jsx
+hubt-assistant-fontend\src\components\avatar\avatarUtils.js
+hubt-assistant-fontend\src\components\dashboard\AdmissionDonut.jsx
+hubt-assistant-fontend\src\components\dashboard\CandidateBars.jsx
+hubt-assistant-fontend\src\components\dashboard\MetricCard.jsx
+hubt-assistant-fontend\src\components\dashboard\NotificationTable.jsx
+hubt-assistant-fontend\src\components\dashboard\Panel.jsx
+hubt-assistant-fontend\src\components\dashboard\SystemHealth.jsx
+hubt-assistant-fontend\src\components\dashboard\SystemVolumeChart.jsx
+hubt-assistant-fontend\src\components\layout\AdminLayout.jsx
+hubt-assistant-fontend\src\components\layout\Sidebar.jsx
+hubt-assistant-fontend\src\components\layout\Topbar.jsx
+hubt-assistant-fontend\src\components\public\AcademicProfileForm.jsx
+hubt-assistant-fontend\src\components\public\CandidateWorkspace.css
+hubt-assistant-fontend\src\components\public\CandidateWorkspace.jsx
+hubt-assistant-fontend\src\components\public\FloatingHubtBot.jsx
+hubt-assistant-fontend\src\components\public\OfficialNewsSection.jsx
+hubt-assistant-fontend\src\components\public\PublicAnnouncementModal.jsx
+hubt-assistant-fontend\src\components\public\PublicAnnouncementModal.v12.css
+hubt-assistant-fontend\src\components\public\PublicAnnouncementModal.v13.css
+hubt-assistant-fontend\src\components\public\PublicFooter.jsx
+hubt-assistant-fontend\src\components\public\PublicHeader.jsx
+hubt-assistant-fontend\src\components\public\PublicHeaderAuth.css
+hubt-assistant-fontend\src\components\public\PublicLayout.jsx
+hubt-assistant-fontend\src\components\public\SchoolHighlightsSection.jsx
+hubt-assistant-fontend\src\context\AuthContext.jsx
+hubt-assistant-fontend\src\context\AvatarContext.jsx
+hubt-assistant-fontend\src\data\discTemplateData.js
+hubt-assistant-fontend\src\hooks\useAdminAsync.js
+hubt-assistant-fontend\src\hooks\useDashboardData.js
+hubt-assistant-fontend\src\pages\AdmissionsPage.jsx
+hubt-assistant-fontend\src\pages\AiAssistantPage.jsx
+hubt-assistant-fontend\src\pages\AiAssistantPage.v13.css
+hubt-assistant-fontend\src\pages\CandidateAcademicPage.jsx
+hubt-assistant-fontend\src\pages\CandidateAiChatPage.jsx
+hubt-assistant-fontend\src\pages\CandidateAiChatPage.v14.css
+hubt-assistant-fontend\src\pages\CandidateAiChatPage.v15.css
+hubt-assistant-fontend\src\pages\CandidateAiChatPage.v18.css
+hubt-assistant-fontend\src\pages\CandidateAiChatPage.v47.css
+hubt-assistant-fontend\src\pages\CandidateDiscPage.jsx
+hubt-assistant-fontend\src\pages\CandidateDiscPage.v16.css
+hubt-assistant-fontend\src\pages\CandidateFeaturePage.jsx
+hubt-assistant-fontend\src\pages\CandidateInterestsPage.jsx
+hubt-assistant-fontend\src\pages\CandidateOverviewPage.jsx
+hubt-assistant-fontend\src\pages\CandidateProfilePage.jsx
+hubt-assistant-fontend\src\pages\CandidateRecommendationsPage.jsx
+hubt-assistant-fontend\src\pages\CandidateRecommendationsPage.v16.css
+hubt-assistant-fontend\src\pages\CandidatesPage.jsx
+hubt-assistant-fontend\src\pages\DashboardPage.jsx
+hubt-assistant-fontend\src\pages\DiscAdminPage.jsx
+hubt-assistant-fontend\src\pages\DiscAdminPage.v12.css
+hubt-assistant-fontend\src\pages\ForbiddenPage.jsx
+hubt-assistant-fontend\src\pages\ForgotPasswordPage.jsx
+hubt-assistant-fontend\src\pages\HomePage.jsx
+hubt-assistant-fontend\src\pages\HomePage.v45.css
+hubt-assistant-fontend\src\pages\HubtCatalogV49.css
+hubt-assistant-fontend\src\pages\HubtResearchRecommendationsV54.jsx
+hubt-assistant-fontend\src\pages\LegacyAdmissionsV54.jsx
+hubt-assistant-fontend\src\pages\LoginPage.jsx
+hubt-assistant-fontend\src\pages\LoginPage.v17.css
+hubt-assistant-fontend\src\pages\MajorsPage.jsx
+hubt-assistant-fontend\src\pages\MatchingProfilesPage.jsx
+hubt-assistant-fontend\src\pages\NotificationsPage.jsx
+hubt-assistant-fontend\src\pages\NotificationsPage.v12.css
+hubt-assistant-fontend\src\pages\PlaceholderPage.jsx
+hubt-assistant-fontend\src\pages\PublicAdmissionsPage.jsx
+hubt-assistant-fontend\src\pages\PublicAdmissionsPage.v15.css
+hubt-assistant-fontend\src\pages\PublicMajorDetailPage.jsx
+hubt-assistant-fontend\src\pages\PublicMajorDetailPage.v14.css
+hubt-assistant-fontend\src\pages\PublicMajorsPage.jsx
+hubt-assistant-fontend\src\pages\PublicMajorsPage.v13.css
+hubt-assistant-fontend\src\pages\PublicResearch.jsx
+hubt-assistant-fontend\src\pages\RecommendationsPage.jsx
+hubt-assistant-fontend\src\pages\RegisterPage.jsx
+hubt-assistant-fontend\src\pages\ReportsPage.jsx
+hubt-assistant-fontend\src\pages\ResearchPage.css
+hubt-assistant-fontend\src\pages\ResearchPage.jsx
+hubt-assistant-fontend\src\pages\researchProfileData.js
+hubt-assistant-fontend\src\pages\ResearchProfilePrediction.css
+hubt-assistant-fontend\src\pages\ResearchProfilePrediction.jsx
+hubt-assistant-fontend\src\pages\SystemPage.jsx
+hubt-assistant-fontend\src\pages\UsersPage.jsx
+hubt-assistant-fontend\src\pages\VietnamResearch.css
+hubt-assistant-fontend\src\pages\VietnamResearch.jsx
+hubt-assistant-fontend\src\services\adminDashboardApi.js
+hubt-assistant-fontend\src\services\adminModulesApi.js
+hubt-assistant-fontend\src\services\admission2026.js
+hubt-assistant-fontend\src\services\aiAdminApi.js
+hubt-assistant-fontend\src\services\announcementApi.js
+hubt-assistant-fontend\src\services\apiClient.js
+hubt-assistant-fontend\src\services\authApi.js
+hubt-assistant-fontend\src\services\avatarApi.js
+hubt-assistant-fontend\src\services\candidateAcademicApi.js
+hubt-assistant-fontend\src\services\candidateDiscApi.js
+hubt-assistant-fontend\src\services\candidateProfileApi.js
+hubt-assistant-fontend\src\services\candidateRecommendationApi.js
+hubt-assistant-fontend\src\services\chatApi.js
+hubt-assistant-fontend\src\services\officialNewsApi.js
+hubt-assistant-fontend\src\services\publicHomeApi.js
+hubt-assistant-fontend\src\utils\storage.js
+ml\benchmark_ingest.py
+ml\DATASET.md
+ml\labels_template.csv
+ml\requirements.txt
+ml\train.py
+ml\public_research\build_public_data.py
+ml\public_research\SOURCES.md
+ml\public_research\train_public.py
+ml\public_research\data\manifest.json
+ml\public_research\data\uci_higher_education.csv
+ml\public_research\data\uci_school_math.csv
+ml\public_research\data\uci_school_portuguese.csv
+ml\public_research\raw\disc_datacite.json
+ml\public_research\raw\mendeley_v3_files.json
+ml\public_research\raw\readiness_files.json
+ml\public_research\raw\student_performance.zip
+ml\public_research\raw\uci_dropout.zip
+ml\public_research\results\course_observed_test_predictions.csv
+ml\public_research\results\course_topk.png
+ml\public_research\results\public-metrics.json
+ml\public_research\results\school_math_test_predictions.csv
+ml\public_research\results\school_portuguese_test_predictions.csv
+ml\public_research\results\school_rmse.png
+ml\public_research\results\semester1_grade_test_predictions.csv
+ml\public_research\results\semester_rmse.png
+ml\vnu_research\requirements.txt
+ml\vnu_research\run_vnu.py
+ml\vnu_research\SOURCES.md
+ml\vnu_research\train_vnu.py
+ml\vnu_research\vnu_published_labels.csv
+ml\vnu_research\results\GPA_model.joblib
+ml\vnu_research\results\GPA_test_predictions.csv
+ml\vnu_research\results\KET_QUA_VNU.md
+ml\vnu_research\results\TrainingCurriculum_model.joblib
+ml\vnu_research\results\TrainingCurriculum_test_predictions.csv
+ml\vnu_research\results\vnu-metrics.json
+ml\vnu_research\results\vnu_clean_labels.csv
+=== THU VIEN
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+            http://maven.apache.org/POM/4.0.0
+            https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.hubt</groupId>
+    <artifactId>hubt-assistant-backend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <name>hubt-assistant-backend</name>
+
+    <description>
+        Backend REST API for HUBT Assistant admission,
+        DISC assessment and major recommendation system
+    </description>
+
+    <packaging>jar</packaging>
+
+    <properties>
+
+        <java.version>17</java.version>
+
+        <project.build.sourceEncoding>
+            UTF-8
+        </project.build.sourceEncoding>
+
+        <project.reporting.outputEncoding>
+            UTF-8
+        </project.reporting.outputEncoding>
+
+        <jjwt.version>0.12.6</jjwt.version>
+
+        <springdoc.version>2.8.17</springdoc.version>
+
+        <lombok.version>1.18.36</lombok.version>
+
+    </properties>
+
+
+    <dependencies>
+
+        <!-- ============================================= -->
+        <!-- SPRING WEB                                    -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- VALIDATION                                    -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- JPA / HIBERNATE                               -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- POSTGRESQL                                    -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- SECURITY                                      -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- JWT                                           -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- EMAIL                                         -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- SWAGGER / OPENAPI                             -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- FLYWAY                                        -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- LOMBOK                                        -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- DEVTOOLS                                      -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- ACTUATOR                                      -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- CONFIGURATION PROCESSOR                       -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+
+        <!-- ============================================= -->
+        <!-- TEST                                          -->
+        <!-- ============================================= -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+
+    <build>
+
+        <finalName>hubt-assistant-backend</finalName>
+
+        <plugins>
+
+            <!-- ========================================= -->
+            <!-- JAVA COMPILER                             -->
+            <!-- ========================================= -->
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+
+                <configuration>
+
+                    <release>${java.version}</release>
+
+                    <parameters>true</parameters>
+
+                    <annotationProcessorPaths>
+
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>
+                                spring-boot-configuration-processor
+                            </artifactId>
+                            <version>${project.parent.version}</version>
+                        </path>
+
+                    </annotationProcessorPaths>
+
+                </configuration>
+
+            </plugin>
+
+
+            <!-- ========================================= -->
+            <!-- SPRING BOOT                               -->
+            <!-- ========================================= -->
+
+            <plugin>
+
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <configuration>
+
+                    <mainClass>
+                        com.hubt.assistant.HubtAssistantApplication
+                    </mainClass>
+
+                    <excludes>
+
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+
+                    </excludes>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
+{
+  "name": "hubt-admin-dashboard-react",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1",
+    "recharts": "^2.15.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}
+=== API
+AdminAiStatisticsController.java: @RequestMapping("/api/v1/admin/statistics")
+AdminAiStatisticsController.java: @GetMapping("/ai-usage")
+AdminAiStatisticsController.java: @GetMapping("/ai-sessions")
+AdminAnnouncementController.java: @RequestMapping("/api/v1/admin/announcements")
+AdminAnnouncementController.java: @GetMapping
+AdminAnnouncementController.java: @PostMapping
+AdminAnnouncementController.java: @PutMapping("/{id}")
+AdminAnnouncementController.java: @PatchMapping("/{id}/toggle")
+AdminAnnouncementController.java: @DeleteMapping("/{id}")
+PublicAnnouncementController.java: @RequestMapping("/api/v1/public/announcements")
+PublicAnnouncementController.java: @GetMapping("/active")
+AdminDashboardController.java: @RestController @RequestMapping("/api/v1/admin/dashboard")
+AdminDashboardController.java: @GetMapping("/overview") public ResponseEntity<?> overview(){return ResponseEntity.ok(Map.of("success",true,"data",s.overview()));}
+AdminDashboardController.java: @GetMapping("/admission") public ResponseEntity<?> admission(){return ResponseEntity.ok(Map.of("success",true,"data",s.admission()));}
+AdminDashboardController.java: @GetMapping("/candidates") public ResponseEntity<?> candidates(){return ResponseEntity.ok(Map.of("success",true,"data",s.candidates()));}
+MajorHomeDisplayController.java: @RequestMapping(
+MajorHomeDisplayController.java: @GetMapping("/{majorId}")
+MajorHomeDisplayController.java: @PutMapping("/{majorId}")
+AdminManagementController.java: @RequestMapping("/api/v1/admin/management")
+AdminManagementController.java: @GetMapping("/meta")
+AdminManagementController.java: @GetMapping("/users")
+AdminManagementController.java: @PostMapping("/users")
+AdminManagementController.java: @PutMapping("/users/{id}")
+AdminManagementController.java: @PatchMapping("/users/{id}/status")
+AdminManagementController.java: @DeleteMapping("/users/{id}")
+AdminManagementController.java: @GetMapping("/candidates")
+AdminManagementController.java: @PostMapping("/candidates")
+AdminManagementController.java: @PutMapping("/candidates/{userId}")
+AdminManagementController.java: @DeleteMapping("/candidates/{userId}")
+AdminManagementController.java: @GetMapping("/majors")
+AdminManagementController.java: @PostMapping("/majors")
+AdminManagementController.java: @PutMapping("/majors/{id}")
+AdminManagementController.java: @DeleteMapping("/majors/{id}")
+AdminManagementController.java: @GetMapping("/disc/tests")
+AdminManagementController.java: @PostMapping("/disc/tests")
+AdminManagementController.java: @PutMapping("/disc/tests/{id}")
+AdminManagementController.java: @DeleteMapping("/disc/tests/{id}")
+AdminManagementController.java: @GetMapping("/disc/tests/{testId}/questions")
+AdminManagementController.java: @PostMapping("/disc/tests/{testId}/questions")
+AdminManagementController.java: @PostMapping("/disc/tests/{testId}/questions/bulk")
+AdminManagementController.java: @PutMapping("/disc/questions/{questionId}")
+AdminManagementController.java: @DeleteMapping("/disc/questions/{questionId}")
+AdminManagementController.java: @GetMapping("/admission-plans")
+AdminManagementController.java: @PostMapping("/admission-plans")
+AdminManagementController.java: @PutMapping("/admission-plans/{id}")
+AdminManagementController.java: @DeleteMapping("/admission-plans/{id}")
+AdminMatchingProfileController.java: @RequestMapping("/api/v1/admin/matching-profiles")
+AdminMatchingProfileController.java: @GetMapping
+AdminMatchingProfileController.java: @GetMapping("/{id}")
+AdminMatchingProfileController.java: @PutMapping("/{id}")
+ResearchController.java: @RequestMapping({"/api/v1/admin/research", "/api/v1/candidate/research"})
+ResearchController.java: @GetMapping("/summary")
+ResearchController.java: @PostMapping("/demo-predict")
+AdminRecommendationStatisticsController.java: @RequestMapping("/api/v1/admin/statistics")
+AdminRecommendationStatisticsController.java: @GetMapping("/recommendations")
+AdminSubjectCombinationController.java: @RequestMapping("/api/v1/admin/subject-combinations")
+AdminSubjectCombinationController.java: @PostMapping
+AdminSubjectCombinationController.java: @GetMapping
+AdminSubjectCombinationController.java: @GetMapping("/{id}")
+AdminSubjectCombinationController.java: @PutMapping("/{id}")
+AdminSubjectCombinationController.java: @DeleteMapping("/{id}")
+PublicSubjectCombinationController.java: @RequestMapping("/api/v1/public/subject-combinations")
+PublicSubjectCombinationController.java: @GetMapping
+AdminMajorCutoffController.java: @RequestMapping("/api/v1/admin/major-cutoffs")
+AdminMajorCutoffController.java: @PostMapping
+AdminMajorCutoffController.java: @GetMapping
+AdminMajorCutoffController.java: @GetMapping("/{id}")
+AdminMajorCutoffController.java: @PutMapping("/{id}")
+AdminMajorCutoffController.java: @PatchMapping("/{id}/status")
+AdminMajorCutoffController.java: @PatchMapping("/{id}/publish")
+AdminMajorCutoffController.java: @DeleteMapping("/{id}")
+PublicMajorCutoffController.java: @RequestMapping("/api/v1/public/major-cutoffs")
+PublicMajorCutoffController.java: @GetMapping
+AdminMajorSubjectComboController.java: @RequestMapping("/api/v1/admin/major-subject-combos")
+AdminMajorSubjectComboController.java: @PostMapping
+AdminMajorSubjectComboController.java: @GetMapping
+AdminMajorSubjectComboController.java: @GetMapping("/{id}")
+AdminMajorSubjectComboController.java: @PutMapping("/{id}")
+AdminMajorSubjectComboController.java: @PatchMapping("/{id}/status")
+AdminMajorSubjectComboController.java: @DeleteMapping("/{id}")
+PublicMajorSubjectComboController.java: @RequestMapping("/api/v1/public/major-subject-combos")
+PublicMajorSubjectComboController.java: @GetMapping
+AdminAdmissionMethodController.java: @RequestMapping("/api/v1/admin/admission-methods")
+AdminAdmissionMethodController.java: @PostMapping
+AdminAdmissionMethodController.java: @GetMapping
+AdminAdmissionMethodController.java: @GetMapping("/{id}")
+AdminAdmissionMethodController.java: @PutMapping("/{id}")
+AdminAdmissionMethodController.java: @PatchMapping("/{id}/status")
+AdminAdmissionMethodController.java: @DeleteMapping("/{id}")
+PublicAdmissionMethodController.java: @RequestMapping("/api/v1/public/admission-methods")
+PublicAdmissionMethodController.java: @GetMapping
+AdminMajorAdmissionPlanController.java: @RequestMapping("/api/v1/admin/major-admission-plans")
+AdminMajorAdmissionPlanController.java: @PostMapping
+AdminMajorAdmissionPlanController.java: @GetMapping
+AdminMajorAdmissionPlanController.java: @GetMapping("/{id}")
+AdminMajorAdmissionPlanController.java: @PutMapping("/{id}")
+AdminMajorAdmissionPlanController.java: @PatchMapping("/{id}/application")
+AdminMajorAdmissionPlanController.java: @DeleteMapping("/{id}")
+PublicMajorAdmissionPlanController.java: @RequestMapping("/api/v1/public/major-admission-plans")
+PublicMajorAdmissionPlanController.java: @GetMapping
+PublicMajorAdmissionPlanController.java: @GetMapping("/{id}")
+AdminMajorAdmissionMethodController.java: @RequestMapping("/api/v1/admin/major-admission-methods")
+AdminMajorAdmissionMethodController.java: @PostMapping
+AdminMajorAdmissionMethodController.java: @GetMapping
+AdminMajorAdmissionMethodController.java: @GetMapping("/{id}")
+AdminMajorAdmissionMethodController.java: @PutMapping("/{id}")
+AdminMajorAdmissionMethodController.java: @PatchMapping("/{id}/status")
+AdminMajorAdmissionMethodController.java: @DeleteMapping("/{id}")
+PublicMajorAdmissionMethodController.java: @RequestMapping("/api/v1/public/major-admission-methods")
+PublicMajorAdmissionMethodController.java: @GetMapping
+PublicAdmissionController.java: @RequestMapping("/api/v1/public/admissions")
+PublicAdmissionController.java: @GetMapping("/majors/{majorId}")
+PublicAdmissionController.java: @GetMapping("/search")
+AdminAdmissionRoundController.java: @RequestMapping("/api/v1/admin/admission-rounds")
+AdminAdmissionRoundController.java: @PostMapping
+AdminAdmissionRoundController.java: @GetMapping
+AdminAdmissionRoundController.java: @GetMapping("/{id}")
+AdminAdmissionRoundController.java: @PutMapping("/{id}")
+AdminAdmissionRoundController.java: @PatchMapping("/{id}/status")
+AdminAdmissionRoundController.java: @DeleteMapping("/{id}")
+PublicAdmissionRoundController.java: @RequestMapping("/api/v1/public/admission-rounds")
+PublicAdmissionRoundController.java: @GetMapping
+AdminSubjectController.java: @RequestMapping("/api/v1/admin/subjects")
+AdminSubjectController.java: @PostMapping
+AdminSubjectController.java: @GetMapping
+AdminSubjectController.java: @GetMapping("/{id}")
+AdminSubjectController.java: @PutMapping("/{id}")
+AdminSubjectController.java: @DeleteMapping("/{id}")
+PublicSubjectController.java: @RequestMapping("/api/v1/public/subjects")
+PublicSubjectController.java: @GetMapping
+AdminAdmissionYearController.java: @RequestMapping("/api/v1/admin/admission-years")
+AdminAdmissionYearController.java: @PostMapping
+AdminAdmissionYearController.java: @GetMapping
+AdminAdmissionYearController.java: @GetMapping("/{id}")
+AdminAdmissionYearController.java: @PutMapping("/{id}")
+AdminAdmissionYearController.java: @PatchMapping("/{id}/status")
+PublicAdmissionYearController.java: @RequestMapping("/api/v1/public/admission-years")
+PublicAdmissionYearController.java: @GetMapping
+CandidateDiscController.java: @RequestMapping("/api/v1/candidate/disc")
+CandidateDiscController.java: @GetMapping("/active")
+CandidateDiscController.java: @GetMapping("/result/latest")
+CandidateDiscController.java: @PostMapping("/attempts")
+CandidateDiscController.java: @PutMapping("/attempts/{attemptId}/answers")
+CandidateDiscController.java: @PostMapping("/attempts/{attemptId}/submit")
+CandidatePortalProfileController.java: @RequestMapping("/api/v1/candidate/profile-self")
+CandidatePortalProfileController.java: @GetMapping
+CandidatePortalProfileController.java: @PutMapping
+CandidateRecommendationController.java: @RequestMapping("/api/v1/candidate/recommendations")
+CandidateRecommendationController.java: @GetMapping("/latest") public ResponseEntity<?> latest(Authentication a){return ok(service.latest(user.requireUserId(a)));}
+CandidateRecommendationController.java: @PostMapping("/generate") public ResponseEntity<?> generate(Authentication a){return ok(service.generate(user.requireUserId(a)));}
+ChatController.java: @RequestMapping("/api/v1/chat")
+ChatController.java: @PostMapping("/sessions")
+ChatController.java: @GetMapping("/sessions")
+ChatController.java: @GetMapping("/sessions/{id}/messages")
+ChatController.java: @PostMapping("/sessions/{id}/messages")
+ChatHistoryController.java: @RequestMapping("/api/v1/chat")
+ChatHistoryController.java: @GetMapping("/history")
+PublicController.java: @RequestMapping("/api/v1/public")
+PublicController.java: @GetMapping("/ping")
+SystemHealthController.java: @RequestMapping("/api/v1/system")
+SystemHealthController.java: @GetMapping("/health-detail")
+AuthController.java: @RequestMapping("/api/v1/auth")
+AuthController.java: @PostMapping("/register")
+AuthController.java: @PostMapping("/login")
+AuthController.java: @PostMapping("/refresh-token")
+AuthController.java: @PostMapping("/logout")
+AuthController.java: @PostMapping("/change-password")
+AuthController.java: @GetMapping("/me")
+AuthController.java: @PostMapping("/forgot-password")
+AuthController.java: @PostMapping("/verify-reset-otp")
+AuthController.java: @PostMapping("/reset-password")
+AdminCandidateController.java: @RequestMapping("/api/v1/admin/candidates")
+AdminCandidateController.java: @GetMapping
+AdminCandidateController.java: @GetMapping("/{candidateId}")
+AdminCandidateController.java: @PatchMapping("/{candidateId}/status")
+CandidateAcademicProfileController.java: @RequestMapping("/api/v1/candidates/me/academic-profile")
+CandidateAcademicProfileController.java: @GetMapping
+CandidateAcademicProfileController.java: @PutMapping
+CandidateInterestController.java: @RequestMapping(
+CandidateInterestController.java: @GetMapping
+CandidateInterestController.java: @PostMapping
+CandidateInterestController.java: @PutMapping(
+CandidateInterestController.java: @DeleteMapping(
+CandidateProfileController.java: @RequestMapping("/api/v1/candidates/me")
+CandidateProfileController.java: @GetMapping("/profile")
+CandidateProfileController.java: @PutMapping("/profile")
+CandidateProfileController.java: @PostMapping(
+CandidateProfileController.java: @GetMapping("/profile-completion")
+AccountAvatarController.java: @RequestMapping("/api/v1/account/avatar")
+AccountAvatarController.java: @GetMapping
+AccountAvatarController.java: @PutMapping("/chibi")
+AccountAvatarController.java: @DeleteMapping
+AccountAvatarController.java: @PostMapping(value="/photo", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+NotificationController.java: @RestController @RequestMapping("/api/v1/notifications")
+NotificationController.java: @GetMapping public ResponseEntity<?> list(Authentication a){return ResponseEntity.ok(Map.of("success",true,"data",s.list(u.requireUserId(a))));}
+NotificationController.java: @GetMapping("/unread-count") public ResponseEntity<?> unread(Authentication a){return ResponseEntity.ok(Map.of("success",true,"data",Map.of("count",s.unread(u.requireUserId(a)))));}
+NotificationController.java: @PatchMapping("/{id}/read") public ResponseEntity<?> read(@PathVariable UUID id,Authentication a){return ResponseEntity.ok(Map.of("success",true,"data",s.read(id,u.requireUserId(a))));}
+NotificationController.java: @PatchMapping("/read-all") public ResponseEntity<?> all(Authentication a){s.readAll(u.requireUserId(a));return ResponseEntity.ok(Map.of("success",true,"message","Đã đánh dấu tất cả là đã đọc"));}
+AdminFacultyController.java: @RequestMapping("/api/v1/admin/faculties")
+AdminFacultyController.java: @PostMapping
+AdminFacultyController.java: @GetMapping
+AdminFacultyController.java: @GetMapping("/{id}")
+AdminFacultyController.java: @PutMapping("/{id}")
+AdminFacultyController.java: @PatchMapping("/{id}/status")
+AdminFacultyController.java: @DeleteMapping("/{id}")
+PublicFacultyController.java: @RequestMapping("/api/v1/public/faculties")
+PublicFacultyController.java: @GetMapping
+PublicFacultyController.java: @GetMapping("/{id}")
+AdminMajorController.java: @RequestMapping("/api/v1/admin/majors")
+AdminMajorController.java: @PostMapping
+AdminMajorController.java: @GetMapping
+AdminMajorController.java: @GetMapping("/{id}")
+AdminMajorController.java: @PutMapping("/{id}")
+AdminMajorController.java: @PatchMapping("/{id}/status")
+AdminMajorController.java: @DeleteMapping("/{id}")
+PublicMajorController.java: @RequestMapping("/api/v1/public/majors")
+PublicMajorController.java: @GetMapping
+PublicMajorController.java: @GetMapping("/{universityId}/{code}")
+AdminProgramController.java: @RequestMapping("/api/v1/admin/programs")
+AdminProgramController.java: @PostMapping
+AdminProgramController.java: @GetMapping
+AdminProgramController.java: @GetMapping("/{id}")
+AdminProgramController.java: @PutMapping("/{id}")
+AdminProgramController.java: @PatchMapping("/{id}/status")
+AdminProgramController.java: @DeleteMapping("/{id}")
+PublicProgramController.java: @RequestMapping("/api/v1/public/programs")
+PublicProgramController.java: @GetMapping
+PublicProgramController.java: @GetMapping("/{majorId}/{code}")
+AdminUniversityController.java: @RequestMapping("/api/v1/admin/universities")
+AdminUniversityController.java: @PostMapping
+AdminUniversityController.java: @GetMapping
+AdminUniversityController.java: @GetMapping("/{id}")
+AdminUniversityController.java: @PutMapping("/{id}")
+AdminUniversityController.java: @PatchMapping("/{id}/status")
+AdminUniversityController.java: @DeleteMapping("/{id}")
+PublicUniversityController.java: @RequestMapping("/api/v1/public/universities")
+PublicUniversityController.java: @GetMapping
+PublicUniversityController.java: @GetMapping("/{code}")
+PublicMajorCatalogController.java: @RequestMapping("/api/v1/public/catalog/majors")
+PublicMajorCatalogController.java: @GetMapping
+PublicMajorCatalogController.java: @GetMapping("/{majorId}")
+PublicHomeController.java: @RequestMapping("/api/v1/public")
+PublicHomeController.java: @GetMapping("/home")
+PublicOfficialNewsController.java: @RequestMapping("/api/v1/public/official-news")
+PublicOfficialNewsController.java: @GetMapping
+=== ROUTE FRONTEND
+App.jsx: <Route element={<PublicLayout/>}>
+App.jsx: <Route index element={<HomePage/>}/>
+App.jsx: <Route path="/admissions" element={<PublicAdmissionsPage/>}/>
+App.jsx: <Route path="/majors" element={<PublicMajorsPage/>}/>
+App.jsx: <Route path="/majors/:majorId" element={<PublicMajorDetailPage/>}/>
+App.jsx: <Route path="/candidate" element={<ProtectedRoute requireAdmin={false} requireCandidate><CandidateWorkspace/></ProtectedRoute>}>
+App.jsx: <Route index element={<CandidateOverviewPage/>}/>
+App.jsx: <Route path="profile" element={<CandidateProfilePage/>}/>
+App.jsx: <Route path="academic" element={<CandidateAcademicPage/>}/>
+App.jsx: <Route path="interests" element={<CandidateInterestsPage/>}/>
+App.jsx: <Route path="disc" element={<CandidateDiscPage/>}/>
+App.jsx: <Route path="recommendations" element={<CandidateRecommendationsPage/>}/>
+App.jsx: <Route path="research" element={<ResearchPage/>}/>
+App.jsx: <Route path="ai-chat" element={<CandidateAiChatPage/>}/>
+App.jsx: <Route path="/login" element={<LoginPage/>}/>
+App.jsx: <Route path="/register" element={<RegisterPage/>}/>
+App.jsx: <Route path="/forgot-password" element={<ForgotPasswordPage/>}/>
+App.jsx: <Route path="/403" element={<ForbiddenPage/>}/>
+App.jsx: <Route element={<ProtectedRoute><AdminLayout/></ProtectedRoute>}>
+App.jsx: <Route path="/admin" element={<DashboardPage/>}/>
+App.jsx: <Route path="/admin/users" element={<UsersPage/>}/>
+App.jsx: <Route path="/admin/candidates" element={<CandidatesPage/>}/>
+App.jsx: <Route path="/admin/admissions" element={<AdmissionsPage/>}/>
+App.jsx: <Route path="/admin/majors" element={<MajorsPage/>}/>
+App.jsx: <Route path="/admin/disc" element={<DiscAdminPage/>}/>
+App.jsx: <Route path="/admin/research" element={<ResearchPage admin/>}/>
+App.jsx: <Route path="/admin/recommendations" element={<RecommendationsPage/>}/>
+App.jsx: <Route path="/admin/matching-profiles" element={<MatchingProfilesPage/>}/>
+App.jsx: <Route path="/admin/ai-assistant" element={<AiAssistantPage/>}/>
+App.jsx: <Route path="/admin/notifications" element={<NotificationsPage/>}/>
+App.jsx: <Route path="/admin/reports" element={<ReportsPage/>}/>
+App.jsx: <Route path="/admin/system" element={<SystemPage/>}/>
+App.jsx: <Route path="*" element={<Navigate to="/" replace/>}/>
+=== CAU HINH (da an gia tri)
+spring.application.name=***
+server.port=***
+spring.datasource.url=***
+spring.datasource.username=***
+spring.datasource.password=***
+spring.datasource.driver-class-name=***
+spring.jpa.open-in-view=***
+spring.jpa.hibernate.ddl-auto=***
+spring.jpa.properties.hibernate.default_schema=***
+spring.jpa.properties.hibernate.format_sql=***
+spring.jpa.show-sql=***
+spring.flyway.enabled=***
+spring.sql.init.mode=***
+app.jwt.secret=***
+app.jwt.access-token-expiration=***
+app.jwt.refresh-token-expiration=***
+app.auth.password-reset-otp-expiration=***
+app.auth.password-reset-session-expiration=***
+app.auth.password-reset-max-attempts=***
+spring.mail.host=***
+spring.mail.port=***
+spring.mail.username=***
+spring.mail.password=***
+spring.mail.properties.mail.smtp.auth=***
+spring.mail.properties.mail.smtp.starttls.enable=***
+spring.mail.properties.mail.smtp.starttls.required=***
+spring.mail.properties.mail.smtp.ssl.checkserveridentity=***
+spring.mail.properties.mail.smtp.connectiontimeout=***
+spring.mail.properties.mail.smtp.timeout=***
+spring.mail.properties.mail.smtp.writetimeout=***
+spring.mail.test-connection=***
+ai.provider=***
+ai.openai.api-key=***
+ai.openai.model=***
+ai.openrouter.api-key=***
+ai.openrouter.model=***
+ai.tinyfish.api-key=***
+ai.tinyfish.start-url=***
+spring.devtools.restart.enabled=***
+spring.devtools.livereload.enabled=***
+springdoc.swagger-ui.path=***
+springdoc.api-docs.path=***
+management.endpoints.web.exposure.include=***
+management.endpoint.health.show-details=***
+app.storage.upload-dir=***
+spring.servlet.multipart.max-file-size=***
+spring.servlet.multipart.max-request-size=***

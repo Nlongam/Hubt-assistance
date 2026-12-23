@@ -128,13 +128,26 @@ public class SecurityConfiguration {
 
 
                                 // =================================
-                                // CANDIDATE ONLY
+                                // SYSTEM HEALTH (ADMIN ONLY)
+                                // =================================
+                                .requestMatchers(
+                                        "/api/v1/system/**"
+                                )
+                                .hasAnyRole(
+                                        "SYSTEM_ADMIN",
+                                        "UNIVERSITY_ADMIN"
+                                )
+
+
+                                // =================================
+                                // CANDIDATE & PARENT PORTAL
                                 // =================================
                                 .requestMatchers(
                                         "/api/v1/candidates/**", "/api/v1/candidate/**"
                                 )
-                                .hasRole(
-                                        "CANDIDATE"
+                                .hasAnyRole(
+                                        "CANDIDATE",
+                                        "PARENT"
                                 )
 
 

@@ -35,8 +35,13 @@ public class ChatController {
         return ResponseEntity.ok(Map.of("success", true, "data", service.messages(id, user.requireUserId(a))));
     }
 
+    @GetMapping("/context-status")
+    public ResponseEntity<?> contextStatus(Authentication a) {
+        return ResponseEntity.ok(Map.of("success", true, "data", service.contextStatus(user.requireUserId(a))));
+    }
+
     @PostMapping("/sessions/{id}/messages")
     public ResponseEntity<?> send(@PathVariable UUID id, @Valid @RequestBody SendMessageRequest r, Authentication a) {
-        return ResponseEntity.ok(Map.of("success", true, "data", service.send(id, user.requireUserId(a), r.message())));
+        return ResponseEntity.ok(Map.of("success", true, "data", service.send(id, user.requireUserId(a), r.message(), r.usePersonalContext())));
     }
 }

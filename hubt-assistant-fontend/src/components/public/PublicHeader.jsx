@@ -36,7 +36,8 @@ export default function PublicHeader() {
   const {
     isAuthenticated,
     isAdmin,
-    isCandidate,
+    isPortalUser,
+    isParent,
     user,
     logout,
   } = useAuth()
@@ -127,16 +128,16 @@ export default function PublicHeader() {
             <div className="h45-account" ref={accountRef}>
               <button type="button" ref={accountButton} className="h45-account-toggle" aria-expanded={accountOpen} aria-controls="h45-account-menu" aria-label="Menu tài khoản" onClick={()=>setAccountOpen(v=>!v)}>
                 <AccountAvatar className="ps-profile-avatar"/>
-                <span className="ps-profile-copy"><strong>{user?.fullName||'Tài khoản'}</strong></span><ChevronDown size={15}/>
+                <span className="ps-profile-copy"><strong>{user?.fullName||'Tài khoản'}</strong>{isParent&&<small style={{display:'block',fontSize:11,color:'#08795d',fontWeight:600}}>Phụ huynh</small>}</span><ChevronDown size={15}/>
               </button>
               {accountOpen&&<div className="h45-account-panel" id="h45-account-menu" aria-label="Tài khoản">
-                {isCandidate&&[
-                  ['/candidate','Tổng quan',LayoutDashboard],
-                  ['/candidate/profile','Hồ sơ cá nhân',UserRound],
-                  ['/candidate/academic','Học tập',GraduationCap],
+                {isPortalUser&&[
+                  ['/candidate', isParent ? 'Tổng quan phụ huynh' : 'Tổng quan', LayoutDashboard],
+                  ['/candidate/profile', isParent ? 'Hồ sơ phụ huynh & con' : 'Hồ sơ tuyển sinh', UserRound],
+                  ['/candidate/academic', isParent ? 'Điểm học tập của con' : 'Học tập', GraduationCap],
                   ['/candidate/interests','Sở thích',Heart],
                   ['/candidate/disc','Trắc nghiệm DISC',BrainCircuit],
-                  ['/candidate/recommendations','Gợi ý ngành',Compass],
+                  ['/candidate/recommendations','Gợi ý ngành HUBT',Compass],
                   ['/candidate/research','Nghiên cứu ML',FlaskConical],
                   ['/candidate/ai-chat','Chat AI',MessageCircle],
                 ].map(([to,label,Icon])=><Link to={to} key={to} onClick={()=>setAccountOpen(false)}><Icon size={17}/>{label}</Link>)}

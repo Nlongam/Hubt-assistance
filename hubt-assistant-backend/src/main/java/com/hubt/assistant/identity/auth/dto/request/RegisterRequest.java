@@ -20,6 +20,16 @@ public record RegisterRequest(
                 max = 100,
                 message = "Mật khẩu phải từ 8 đến 100 ký tự"
         )
-        String password
+        String password,
+
+        String role,
+
+        @Size(max = 30, message = "Số điện thoại tối đa 30 ký tự")
+        String phone,
+
+        String relationship
 ) {
+    public RegisterRequest(String fullName, String email, String password) {
+        this(fullName, email, password, "CANDIDATE", null, null);
+    }
 }

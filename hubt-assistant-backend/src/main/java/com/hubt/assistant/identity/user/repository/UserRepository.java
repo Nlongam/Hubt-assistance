@@ -22,6 +22,10 @@ public interface UserRepository
             String email
     );
 
+    boolean existsByPhone(
+            String phone
+    );
+
     boolean existsByPhoneAndIdNot(
             String phone,
             UUID id

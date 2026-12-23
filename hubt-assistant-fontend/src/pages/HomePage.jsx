@@ -51,7 +51,7 @@ function MajorCard({ major }) {
   return (
     <Link to={majorHref(major)} className="h45-major-card">
       <div className={'h45-major-photo h45-photo-'+kind}>
-        {url && !imageError ? <img src={url} alt="" loading="lazy" onError={()=>setImageError(true)}/> : kind==='generic' ? <GraduationCap size={38} strokeWidth={1.4}/> : null}
+        {url && !imageError ? <img src={url} alt={major.name || 'Ngành đào tạo HUBT'} loading="lazy" onError={()=>setImageError(true)}/> : kind==='generic' ? <GraduationCap size={38} strokeWidth={1.4}/> : null}
       </div>
       <div className="h45-major-body">
         <h3>{major.name}</h3>
@@ -102,7 +102,7 @@ function usePublicHome() {
 }
 
 function useJourney(auth) {
-  const candidate=auth.isAuthenticated && auth.isCandidate
+  const candidate=auth.isAuthenticated && auth.isPortalUser
   const account=auth.user?.userId || auth.user?.email || ''
   const [state,setState]=useState({account:'',loading:false,done:[],error:''})
   const [retry,setRetry]=useState(0)
@@ -141,7 +141,7 @@ function useJourney(auth) {
 }
 
 function JourneyCard({auth,journey}) {
-  const isAdminOnly=auth.isAuthenticated&&auth.isAdmin&&!auth.isCandidate
+  const isAdminOnly=auth.isAuthenticated&&auth.isAdmin&&!auth.isPortalUser
   const next=journey.next
   const href=auth.initializing?'/candidate':isAdminOnly?'/admin':!auth.isAuthenticated?'/register':next?.to||'/candidate'
   return (
@@ -228,7 +228,7 @@ function HomeAssistant({auth}) {
     const question=text.trim()
     if(!question||lock.current||auth.initializing)return
     if(!auth.isAuthenticated){navigate('/login',{state:{from:{pathname:'/candidate/ai-chat'}}});return}
-    if(!auth.isCandidate){navigate('/candidate/ai-chat');return}
+    if(!auth.isPortalUser){navigate('/candidate/ai-chat');return}
     const version=epoch.current
     lock.current=true;setBusy(true);setError('')
     try{
@@ -272,19 +272,19 @@ function OfficialNews() {
 
 export default function HomePage(){
   const auth=useAuth(), data=usePublicHome(), journey=useJourney(auth)
-  const admin=auth.isAuthenticated&&auth.isAdmin&&!auth.isCandidate
+  const admin=auth.isAuthenticated&&auth.isAdmin&&!auth.isPortalUser
   const actionTo=admin?'/admin':!auth.isAuthenticated&&!auth.initializing?'/register':journey.next?.to||'/candidate'
   const actionLabel=admin?'Trang quản trị':!auth.isAuthenticated&&!auth.initializing?'Bắt đầu hành trình':'Tiếp tục hành trình'
   return (
     <main className="h45-home">
       <section className="h45-hero h45-enter">
         <div className="h45-hero-copy">
-          <span className="h45-hero-label"><i/> Tư vấn tuyển sinh HUBT</span>
+          <span className="h45-hero-label"><i/> Tư vấn tuyển sinh HUBT · K31 2026</span>
           <h1>Hiểu mình,<br/><em>chọn đúng ngành.</em></h1>
-          <p>Khám phá ngành học phù hợp từ điểm THPT, kết quả DISC và nguyện vọng của bạn.</p>
+          <p>Khám phá 26 ngành đào tạo HUBT phù hợp từ điểm tổ hợp THPT, kết quả DISC, ngân sách gia đình và mục tiêu nghề nghiệp.</p>
           <div className="h45-hero-actions"><Link className="h45-btn primary" to={actionTo}>{actionLabel}<ArrowRight size={20}/></Link><Link className="h45-btn secondary" to="/admissions"><Search size={20}/>Tra cứu tuyển sinh</Link></div>
         </div>
-        <div className="h45-hero-photo"><img src={campus} alt="Trường Đại học Kinh doanh và Công nghệ Hà Nội" fetchPriority="high"/></div>
+        <div className="h45-hero-photo"><img src={campus} alt="Trường Đại học Kinh doanh và Công nghệ Hà Nội"/></div>
       </section>
       <div className="h45-tools h45-enter delay1">
         <SearchCard home={data.home} loading={data.loading} error={data.error} refresh={data.refresh}/>

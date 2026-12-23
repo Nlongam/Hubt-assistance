@@ -33,5 +33,22 @@ class ResearchControllerTest {
             new double[]{8.5,7.2,8,8.4,7.9},new double[]{72,48,36,81})));
         var out=(Map<?,?>)c.summary().get("data");
         assertEquals("WEIGHTED_BASELINE",((Map<?,?>)out.get("production")).get("status"));
+        assertNotNull(out.get("hubtFramework"));
+    }
+    @Test void hubtSimulateRanksAll26OfficialMajors() throws Exception {
+        var c=controller();
+        var response=c.simulateHubt(new ResearchController.HubtSimulateInput(
+                new double[]{8.5, 7.2, 8.0, 8.4, 7.9},
+                new double[]{25, 15, 20, 40},
+                List.of("TECHNOLOGY", "DATA"),
+                "100", "8M_TO_12M", "KV3", "NONE", "KHA", "TECH_ENGINEERING", "phát triển phần mềm"
+        ));
+        var data=(Map<?,?>)response.get("data");
+        var rows=(List<?>)data.get("predictions");
+        assertEquals("HUBT_5P_V5", data.get("framework"));
+        assertEquals(26, rows.size());
+        var first=(Map<?,?>)rows.get(0);
+        assertEquals("7480201", first.get("majorCode"));
+        assertEquals("SAFE", first.get("admissionStatus"));
     }
 }

@@ -18,4 +18,29 @@ class MatchingMathTest {
         assertThrows(IllegalArgumentException.class,()->MatchingMath.academicScore(new double[9],new double[5]));
         assertThrows(IllegalArgumentException.class,()->MatchingMath.discScore(new double[9],new double[]{.1,.2,.3,.2}));
     }
+    @Test void hubt5PRuleEngineEvaluatesCombinationsBudgetAndPriority(){
+        // Below 22.5 receives full KV1 bonus (+0.75)
+        assertEquals(0.75, HubtStudentRuleEngine.effectivePriorityBonus(20.0, "KV1", "NONE"), 1e-6);
+        // Above 22.5 linearly tapers: (30 - 26.25) / 7.5 * 1.0 = 0.50
+        assertEquals(0.50, HubtStudentRuleEngine.effectivePriorityBonus(26.25, "KV3", "UT2"), 1e-6);
+
+        var ctx = new HubtStudentRuleEngine.StudentProfileContext(
+                "KV2_NT", "NONE", "100", "AUTO", "UNDER_8M", "KHA", "TECH_ENGINEERING", "lập trình phần mềm AI"
+        );
+        var results = HubtStudentRuleEngine.simulateAllHubtMajors(
+                new double[]{9.0, 6.8, 8.5, 8.6, 7.5},
+                new double[]{25, 10, 20, 45},
+                java.util.Map.of("TECHNOLOGY", 100),
+                ctx
+        );
+        assertEquals(26, results.size());
+        assertEquals("7480201", results.get(0).entry().code());
+        assertEquals("A01", results.get(0).combo().bestCombination());
+        assertEquals("SAFE", results.get(0).combo().admissionStatus());
+
+        // Under 8M budget should warn about Medicine (~39.7M/semester)
+        var medicine = results.stream().filter(r -> "7720101".equals(r.entry().code())).findFirst().orElseThrow();
+        assertNotNull(medicine.practical().budgetWarning());
+        assertTrue(medicine.practical().practicalScore() < 40.0);
+    }
 }

@@ -26,6 +26,7 @@ import com.hubt.assistant.organization.university.repository.UniversityRepositor
 import com.hubt.assistant.security.jwt.JwtProperties;
 import com.hubt.assistant.security.jwt.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -34,11 +35,14 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
+    private static final Set<String> REGISTERABLE_ROLES = Set.of("CANDIDATE", "PARENT");
+    private static final Set<String> VALID_RELATIONSHIPS = Set.of("FATHER", "MOTHER", "GUARDIAN", "OTHER");
 private final CandidateCodeGenerator
         candidateCodeGenerator;
     private final JwtTokenProvider jwtTokenProvider;
@@ -50,6 +54,7 @@ private final CandidateCodeGenerator
     private final UniversityRepository universityRepository;
     private final PasswordEncoder passwordEncoder;
     private final RefreshTokenService refreshTokenService;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
@@ -57,6 +62,15 @@ private final CandidateCodeGenerator
             throw new IllegalArgumentException("Mật khẩu tối đa 72 byte.");
         }
 
+        String requestedRole = (request.role() == null || request.role().isBlank())
+                ? "CANDIDATE"
+                : request.role().trim().toUpperCase(Locale.ROOT);
+        if (!REGISTERABLE_ROLES.contains(requestedRole)) {
+            throw new BusinessException(
+                    "INVALID_REGISTRATION_ROLE",
+                    "Chỉ hỗ trợ đăng ký vai trò Thí sinh (CANDIDATE) hoặc Phụ huynh (PARENT)."
+            );
+        }
 
         String email = request.email()
                 .trim()
@@ -69,6 +83,14 @@ private final CandidateCodeGenerator
             );
         }
 
+        String phone = normalizePhone(request.phone());
+        if (phone != null && userRepository.existsByPhone(phone)) {
+            throw new ConflictException(
+                    "PHONE_ALREADY_EXISTS",
+                    "Số điện thoại đã được sử dụng"
+            );
+        }
+
         University university = universityRepository
                 .findByCodeAndDeletedAtIsNull("HUBT")
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -76,17 +98,18 @@ private final CandidateCodeGenerator
                         "Không tìm thấy dữ liệu trường HUBT"
                 ));
 
-        Role candidateRole = roleRepository
-                .findByCodeAndActiveTrue("CANDIDATE")
+        Role assignedRole = roleRepository
+                .findByCodeAndActiveTrue(requestedRole)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "ROLE_NOT_FOUND",
-                        "Không tìm thấy vai trò CANDIDATE"
+                        "Không tìm thấy vai trò " + requestedRole
                 ));
 
         User user = new User();
         user.setUniversity(university);
         user.setFullName(request.fullName().trim());
         user.setEmail(email);
+        user.setPhone(phone);
         user.setPasswordHash(
                 passwordEncoder.encode(request.password())
         );
@@ -98,47 +121,48 @@ private final CandidateCodeGenerator
 
         UserRole userRole = new UserRole();
         userRole.setUser(savedUser);
-        userRole.setRole(candidateRole);
+        userRole.setRole(assignedRole);
         userRole.setUniversity(university);
         userRole.setAssignedAt(Instant.now());
         userRole.setActive(true);
 
         userRoleRepository.save(userRole);
 
-      CandidateProfile candidateProfile =
-        new CandidateProfile();
+        // Initialize candidate_profiles for both CANDIDATE and PARENT (so parents can also evaluate their child's scores/profile directly).
+        CandidateProfile candidateProfile = new CandidateProfile();
+        candidateProfile.setUser(savedUser);
+        candidateProfile.setCandidateCode(candidateCodeGenerator.generate());
+        candidateProfile.setProfileCompletionPercent(BigDecimal.ZERO);
+        candidateProfile.setCreatedAt(Instant.now());
+        candidateProfile.setUpdatedAt(Instant.now());
+        candidateProfileRepository.save(candidateProfile);
 
-candidateProfile.setUser(
-        savedUser
-);
-
-candidateProfile.setCandidateCode(
-        candidateCodeGenerator.generate()
-);
-
-candidateProfile.setProfileCompletionPercent(
-        BigDecimal.ZERO
-);
-
-candidateProfile.setCreatedAt(
-        Instant.now()
-);
-
-candidateProfile.setUpdatedAt(
-        Instant.now()
-);
-
-candidateProfileRepository.save(
-        candidateProfile
-);
+        if ("PARENT".equals(requestedRole)) {
+            String rel = request.relationship() == null ? "GUARDIAN" : request.relationship().trim().toUpperCase(Locale.ROOT);
+            if (!VALID_RELATIONSHIPS.contains(rel)) rel = "GUARDIAN";
+            jdbcTemplate.update("""
+                    INSERT INTO hubt.parent_profiles(user_id, relationship, created_at, updated_at)
+                    VALUES (?, ?, NOW(), NOW())
+                    ON CONFLICT (user_id) DO UPDATE SET relationship = EXCLUDED.relationship, updated_at = NOW()
+                    """, savedUser.getId(), rel);
+        }
 
         return new RegisterResponse(
                 savedUser.getId(),
                 savedUser.getFullName(),
                 savedUser.getEmail(),
-                candidateRole.getCode(),
+                assignedRole.getCode(),
                 savedUser.getAccountStatus().name()
         );
+    }
+
+    private String normalizePhone(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String normalized = raw.trim().replaceAll("[\\s.-]+", "");
+        if (!normalized.matches("^(\\+84|0)[0-9]{8,11}$")) {
+            throw new BusinessException("PHONE_INVALID", "Số điện thoại không đúng định dạng Việt Nam (VD: 0912345678).");
+        }
+        return normalized;
     }
 
     @Transactional

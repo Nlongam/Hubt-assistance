@@ -1,7 +1,7 @@
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeDollarSign,
+  Banknote,
   BookOpen,
   Briefcase,
   CalendarDays,
@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Layers3,
   Target,
+  Wallet,
 } from 'lucide-react'
 import {
   useEffect,
@@ -121,11 +122,11 @@ export default function PublicMajorDetailPage() {
   const official=major.official
   if(official) return <main className="hc49 hc49-detail">
     <Link className="hc49-back" to="/majors"><ArrowLeft size={18}/> Tất cả ngành học</Link>
-    <header className="hc49-hero"><div><div className="hc49-kicker"><GraduationCap size={19}/> {official.group} · {official.code}</div><h1>{official.name}</h1><p>{official.overview}</p><Link className="hc49-btn" to="/candidate/recommendations">Kiểm tra mức phù hợp <Target size={17}/></Link></div><div className="hc49-hero-aside"><GraduationCap size={36}/><strong>{official.semesters/2} năm</strong><span>Thời gian đào tạo tham khảo · {official.semesters} học kỳ</span></div></header>
-    <div className="hc49-detail-stats"><article><CalendarDays size={22}/><small>Chỉ tiêu dự kiến 2026</small><b>{official.quota}</b></article><article><BadgeDollarSign size={22}/><small>Học phí / tín chỉ (tham khảo)</small><b>{money.format(official.tuitionPerCredit)} đ</b></article><article><BadgeDollarSign size={22}/><small>Học phí TB dự kiến / kỳ</small><b>{money.format(official.tuitionPerSemester)} đ</b></article></div>
+    <header className="hc49-hero"><div><div className="hc49-kicker"><GraduationCap size={19}/> {official.group} · {official.code}</div><h1>{official.name}</h1><p>{official.overview}</p><div style={{display:'flex',gap:10,flexWrap:'wrap'}}><Link className="hc49-btn" to="/candidate/recommendations">Kiểm tra mức phù hợp HUBT-5P <Target size={17}/></Link><Link className="hc49-btn" to="/candidate/ai-chat" style={{background:'#fff',color:'#08795d',border:'1px solid #08795d'}}>Hỏi AI về ngành này</Link></div></div><div className="hc49-hero-aside"><GraduationCap size={36}/><strong>{official.semesters/2} năm</strong><span>Thời gian đào tạo · {official.semesters} học kỳ</span></div></header>
+    <div className="hc49-detail-stats"><article><CalendarDays size={22}/><small>Chỉ tiêu dự kiến 2026</small><b>{official.quota} sinh viên</b></article><article><Banknote size={22}/><small>Đơn giá học phí / tín chỉ</small><b>{money.format(official.tuitionPerCredit)} đ</b></article><article><Wallet size={22}/><small>Học phí kỳ I K31</small><b>{money.format(official.firstSemesterFee ?? official.tuitionPerSemester)} đ</b></article></div>
     <section className="hc49-comparison"><h2>Điểm trúng tuyển và chi phí nhập học K31</h2><AdmissionFactsV54 official={official}/><AdmissionSourcesV54/></section>
-    <div className="hc49-detail-columns"><section className="hc49-comparison"><h2>Tổ hợp xét tuyển năm 2026</h2><div className="hc49-combos hc49-large-combos">{official.combinations.map(c=><span key={c}>{c}</span>)}</div>{official.specialties&&<ul>{official.specialties.map(v=><li key={v}>{v}</li>)}</ul>}<h3>Phương thức xét tuyển</h3><ul>{official.methods?.map(v=><li key={v}>{v}</li>)}</ul><p>Điều kiện, phương thức và ngưỡng đầu vào còn phụ thuộc ngành, năm và quy định của trường. Không dùng điểm định hướng thay cho điểm xét tuyển.</p><a href={official.source} target="_blank" rel="noreferrer">Xem đề án tuyển sinh và danh mục môn <ArrowRight size={15}/></a><a href={official.cutoffSource} target="_blank" rel="noreferrer">Xem thông báo điểm trúng tuyển năm 2026 <ArrowRight size={15}/></a></section><section className="hc49-comparison"><h2>Định hướng nghề nghiệp</h2><p>{official.careers}.</p><p>{major.learningOutcomes||'Xem chương trình và chuẩn đầu ra tại website trường để biết nội dung đào tạo cụ thể.'}</p><small>Gợi ý nghề nghiệp tổng hợp, không phải cam kết việc làm.</small></section></div>
-    <footer className="hc49-source">Nguồn chỉ tiêu, học phí bình quân và tổ hợp: thông tin tuyển sinh chính quy HUBT 2026 (19/05/2026). Chi phí kỳ I được đối chiếu riêng theo thông báo tháng 8. Không xác nhận còn đợt nhận hồ sơ. Điểm chuẩn không được suy ra từ dữ liệu định hướng.</footer>
+    <div className="hc49-detail-columns"><section className="hc49-comparison"><h2>Tổ hợp xét tuyển năm 2026</h2><div className="hc49-combos hc49-large-combos">{official.combinations.map(c=><span key={c}>{c}</span>)}</div>{official.specialties&&<ul>{official.specialties.map(v=><li key={v}>{v}</li>)}</ul>}<h3>Phương thức xét tuyển</h3><ul>{official.methods?.map(v=><li key={v}>{v}</li>)}</ul><p>Điều kiện, phương thức và ngưỡng đầu vào phụ thuộc quy chế tuyển sinh từng năm của HUBT và Bộ GD&amp;ĐT.</p><a href={official.source} target="_blank" rel="noreferrer">Xem đề án tuyển sinh và danh mục môn <ArrowRight size={15}/></a><a href={official.cutoffSource} target="_blank" rel="noreferrer">Xem thông báo điểm trúng tuyển năm 2026 <ArrowRight size={15}/></a></section><section className="hc49-comparison"><h2>Định hướng nghề nghiệp</h2><p>{String(official.careers || '').trim().replace(/\s+\./g,'.')}.</p><p>{major.learningOutcomes && major.learningOutcomes.length > 45 ? major.learningOutcomes : 'Sinh viên được đào tạo theo hướng thực hành ứng dụng, kết hợp kiến thức chuyên môn và thực tập doanh nghiệp theo chương trình chuẩn của HUBT.'}</p><small>Thông tin định hướng nghề nghiệp tham khảo theo khung chương trình đào tạo.</small></section></div>
+    <div className="hc49-source">Nguồn chỉ tiêu, học phí và tổ hợp: thông tin tuyển sinh đại học chính quy HUBT năm 2026 (tuyensinh.hubt.edu.vn).</div>
     </main>
   return (
     <main className="hubt-major-detail-page">
@@ -270,7 +271,7 @@ export default function PublicMajorDetailPage() {
                     <b>{plan.totalQuota ?? '—'}</b>
                   </div>
                   <div>
-                    <BadgeDollarSign />
+                    <Wallet />
                     <small>Học phí</small>
                     <b>
                       {plan.tuitionFee

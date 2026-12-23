@@ -24,7 +24,7 @@ export default function LoginPage() {
   }
   return <AuthShell mode="login">
     <Tabs mode="login"/>
-    <div className="hauth-heading"><h2>Chào mừng trở lại</h2><p>Đăng nhập để tiếp tục hồ sơ và hành trình định hướng ngành học.</p></div>
+    <div className="hauth-heading"><h1>Chào mừng trở lại</h1><p>Đăng nhập bằng tài khoản Thí sinh, Phụ huynh hoặc Quản trị để tiếp tục hành trình định hướng ngành học.</p></div>
     {location.state?.resetDone && <Notice>Mật khẩu đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.</Notice>}
     {location.state?.registered && <Notice>Tài khoản đã được tạo. Bạn có thể đăng nhập ngay.</Notice>}
     <form className="hauth-form" onSubmit={submit}>
@@ -34,9 +34,6 @@ export default function LoginPage() {
       {error && <Notice error>{error}</Notice>}
       <Submit busy={busy} label="Đăng nhập" waiting="Đang xác thực..."/>
     </form>
-    <div className="hauth-register-cta">
-      <span>Bạn chưa có tài khoản?</span>
-      <Link to="/register" className="hauth-register-button"><UserRoundPlus size={19}/> Đăng ký tài khoản mới</Link>
-    </div>
+    <div className="hauth-switch">Bạn chưa có tài khoản? <Link to="/register">Đăng ký (Thí sinh / Phụ huynh)</Link></div>
   </AuthShell>
 }

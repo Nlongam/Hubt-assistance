@@ -36,6 +36,51 @@ def demo(out,n_profiles=1000):
             rows.append([f'DEMO_{n:04d}',code,*marks,*disc,score])
     pd.DataFrame(rows,columns=['candidate_id','major_code',*FEATURES,'label']).to_csv(out,index=False)
 
+HUBT_K31_CUTOFFS={'7380107':20.0,'7720101':22.0,'7720201':20.0,'7720301':18.0,'7720501':22.0}
+def hubt_weights(code,group):
+    if code=='7480201': aw=[.35,.05,.25,.25,.10]
+    elif code in ('7510406','7850101'): aw=[.30,.05,.10,.20,.35]
+    elif code in ('7720101','7720201','7720301','7720501'): aw=[.25,.10,.15,.10,.40]
+    elif code in ('7340201','7340301','7310101'): aw=[.45,.15,.25,.10,.05]
+    elif code in ('7380107','7310205'): aw=[.15,.45,.30,.05,.05]
+    elif code in ('7220201','7220202','7220204'): aw=[.10,.35,.45,.05,.05]
+    elif code in ('7210403','7580108'): aw=[.20,.35,.25,.15,.05]
+    elif code=='7580101': aw=[.35,.15,.15,.30,.05]
+    elif group=='Công nghệ & kỹ thuật': aw=[.35,.05,.15,.35,.10]
+    else: aw=[.25,.25,.35,.10,.05]
+    if code in ('7340201','7340301','7310101','7480201','7510203','7510205','7510301','7580201'): dw=[.25,.10,.20,.45]
+    elif code in ('7720101','7720201','7720301','7720501'): dw=[.15,.10,.40,.35]
+    elif code in ('7340101','7340120','7810103'): dw=[.35,.35,.15,.15]
+    elif code in ('7380107','7310205'): dw=[.30,.15,.20,.35]
+    elif group=='Sáng tạo & thiết kế': dw=[.20,.35,.15,.30]
+    elif group=='Ngôn ngữ & du lịch': dw=[.15,.40,.30,.15]
+    else: dw=[.25,.15,.25,.35]
+    return np.array(aw),np.array(dw)
+
+def demo_hubt_catalog(out,catalog_path,n_profiles=1000):
+    rng=np.random.default_rng(42)
+    catalog=[]
+    for line in Path(catalog_path).read_text(encoding='utf-8').splitlines():
+        if not line.strip(): continue
+        parts=line.split('\t')
+        catalog.append((parts[0],parts[3].split(' '),parts[7]))
+    rows=[]
+    for n in range(n_profiles):
+        marks=np.clip(rng.normal(7.0,1.15)+rng.normal(0,1.0,5),0,10)
+        disc=rng.dirichlet([3,3,3,3])*100
+        combos={'A00':marks[0]+marks[3]+marks[4],'A01':marks[0]+marks[3]+marks[2],'D01':marks[0]+marks[1]+marks[2],'D07':marks[0]+marks[4]+marks[2],'C01':marks[1]+marks[0]+marks[3],'C02':marks[1]+marks[0]+marks[4]}
+        for code,allowed,group in catalog:
+            aw,dw=hubt_weights(code,group)
+            academic=(marks/10)@aw
+            similarity=1-np.abs(disc/100-dw).sum()/2
+            best_combo=max([combos[c] for c in allowed if c in combos] or [combos['D01']])
+            cutoff=HUBT_K31_CUTOFFS.get(code,15.0)
+            margin=best_combo-cutoff
+            admission=np.clip(0.75+margin*0.06,0.2,1.0)
+            score=np.clip(100*(.40*academic+.32*admission+.28*similarity)+rng.normal(0,2),0,100)
+            rows.append([f'HUBT_SYN_{n:04d}',code,*marks,*disc,score])
+    pd.DataFrame(rows,columns=['candidate_id','major_code',*FEATURES,'label']).to_csv(out,index=False)
+
 def data(path):
     df=pd.read_csv(path,dtype={'candidate_id':str,'major_code':str})
     required={'candidate_id','major_code',*FEATURES,'label'}
@@ -87,12 +132,16 @@ def main():
     ap.add_argument('--output',type=Path,default=Path('runs/demo'))
     ap.add_argument('--demo-profiles',type=int,default=1000,help='Synthetic candidate count, 30–20000')
     ap.add_argument('--demo',action='store_true',help='Generate synthetic labels strictly for pipeline testing')
+    ap.add_argument('--hubt-catalog',type=Path,help='Generate HUBT 26-major personalized synthetic benchmark from hubt-2026.tsv (still marked SYNTHETIC_DEMO)')
     ap.add_argument('--provenance',help='Describe real independent labels, source/scope/consent; required for real model')
     args=ap.parse_args();args.output.mkdir(parents=True,exist_ok=True)
-    if args.demo:
-        if args.input:ap.error('Use either --demo or --input')
+    if args.demo or args.hubt_catalog:
+        if args.input:ap.error('Use either --demo/--hubt-catalog or --input')
         if not 30<=args.demo_profiles<=20000:ap.error('Demo candidate count must be between 30 and 20000')
-        path=args.output/'synthetic_demo.csv';demo(path,args.demo_profiles);kind='SYNTHETIC_DEMO';source='Synthetic rule, not actual survey or admissions data'
+        if args.hubt_catalog:
+            path=args.output/'synthetic_hubt26.csv';demo_hubt_catalog(path,args.hubt_catalog,args.demo_profiles);kind='SYNTHETIC_DEMO';source='HUBT-5P 26-major rule benchmark (synthetic, not survey labels)'
+        else:
+            path=args.output/'synthetic_demo.csv';demo(path,args.demo_profiles);kind='SYNTHETIC_DEMO';source='Synthetic rule, not actual survey or admissions data'
     else:
         if not args.input or not args.provenance or len(args.provenance.strip())<20:ap.error('Provide --input and meaningful --provenance for independently labelled real data')
         path=args.input;kind='REAL_LABELED';source=args.provenance

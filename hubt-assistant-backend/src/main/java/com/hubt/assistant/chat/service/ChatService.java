@@ -18,8 +18,8 @@ public class ChatService {
     private final ChatMessageRepository messages;
     private final ChatContextService context;
     private final AiGateway ai;
-    // Explicit opt-in for authorized deployments only. Never expose this flag to clients.
-    @Value("${ai.share-candidate-profile:false}")
+    // Anonymized profile sync (academic scores, DISC, interests, HUBT-5P/ML top majors; no PII).
+    @Value("${ai.share-candidate-profile:true}")
     private boolean shareCandidateProfile;
 
     public ChatService(
@@ -32,6 +32,12 @@ public class ChatService {
         this.messages = messages;
         this.context = context;
         this.ai = ai;
+    }
+
+    public Map<String, Object> contextStatus(UUID userId) {
+        Map<String, Object> status = new LinkedHashMap<>(context.statusSummary(userId));
+        status.put("autoSyncEnabled", shareCandidateProfile);
+        return status;
     }
 
     public List<ChatSession> sessions(UUID userId) {
@@ -62,6 +68,16 @@ public class ChatService {
             UUID userId,
             String text
     ) {
+        return send(sessionId, userId, text, null);
+    }
+
+    @Transactional
+    public ChatMessage send(
+            UUID sessionId,
+            UUID userId,
+            String text,
+            Boolean usePersonalContext
+    ) {
         String cleanText = text == null ? "" : text.trim();
 
         if (cleanText.isBlank()) {
@@ -83,8 +99,9 @@ public class ChatService {
         userMessage.setContent(cleanText);
         messages.save(userMessage);
 
+        boolean includeProfile = shareCandidateProfile && !Boolean.FALSE.equals(usePersonalContext);
         String runtimeContext =
-                (shareCandidateProfile ? context.build(userId) : "Hồ sơ cá nhân không được gửi tự động tới nhà cung cấp AI.\n") +
+                (includeProfile ? context.build(userId) : "Người dùng chọn chế độ hỏi chung không đồng bộ hồ sơ cá nhân.\n") +
                 buildRecentHistory(previous);
 
         String generated =

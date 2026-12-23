@@ -33,14 +33,14 @@ export function AuthShell({ mode, children }) {
       <div className="hauth-visual-foot"><GraduationCap size={21}/><span>Tri thức hôm nay, kiến tạo tương lai.</span></div>
     </aside>
     <section className="hauth-main">
-      <header className="hauth-top"><Link className="hauth-mobile" to="/"><img src={logo} alt="HUBT"/> HUBT Assistant</Link><Link className="hauth-home" to="/"><Home size={17}/> Trang chủ <ChevronRight size={15}/></Link></header>
+      <header className="hauth-top"><Link className="hauth-mobile" to="/"><img src={logo} alt="HUBT"/> HUBT Assistant</Link><Link className="hauth-home" to="/"><ArrowLeft size={16}/> Về trang chủ</Link></header>
       <div className="hauth-content" key={mode}>{children}</div>
-      <footer className="hauth-footer"><ShieldCheck size={16}/> HUBT Assistant <span>·</span> Hệ thống tư vấn tuyển sinh <span>·</span> V4</footer>
+      <footer className="hauth-footer"><ShieldCheck size={16}/> HUBT Assistant <span>·</span> Hệ thống tư vấn tuyển sinh Đại học Kinh doanh và Công nghệ Hà Nội</footer>
     </section>
   </main>
 }
 function Path({icon: Icon, title, detail}) {
-  return <div className="hauth-path-item"><span><Icon size={20}/></span><div><strong>{title}</strong><small>{detail}</small></div><ChevronRight size={16}/></div>
+  return <div className="hauth-path-item"><span><Icon size={20}/></span><div><strong>{title}</strong><small>{detail}</small></div></div>
 }
 export function Tabs({ mode }) {
   return <nav aria-label="Tài khoản" className="hauth-tabs"><Link className={mode==='login'?'active':''} to="/login" aria-current={mode==='login'?'page':undefined}>Đăng nhập</Link><Link className={mode==='register'?'active':''} to="/register" aria-current={mode==='register'?'page':undefined}>Đăng ký</Link></nav>

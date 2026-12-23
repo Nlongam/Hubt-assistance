@@ -19,8 +19,11 @@ export async function forgotPasswordApi(email) {
   return unwrap(await apiClient.post('/api/v1/auth/forgot-password', { email }, { timeout: 45000 }))
 }
 
-export async function registerApi(fullName, email, password) {
-  return unwrap(await apiClient.post('/api/v1/auth/register', { fullName, email, password }))
+export async function registerApi(fullName, email, password, role = 'CANDIDATE', phone = '', relationship = '') {
+  const payload = { fullName, email, password, role }
+  if (phone && phone.trim()) payload.phone = phone.trim()
+  if (role === 'PARENT' && relationship) payload.relationship = relationship
+  return unwrap(await apiClient.post('/api/v1/auth/register', payload))
 }
 export async function verifyResetOtpApi(email, otp) {
   return unwrap(await apiClient.post('/api/v1/auth/verify-reset-otp', { email, otp }))
