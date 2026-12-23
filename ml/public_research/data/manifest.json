@@ -1,0 +1,67 @@
+{
+  "kind": "PUBLIC_RESEARCH_REFERENCE",
+  "sources": [
+    {
+      "doi": "10.24432/C5MC89",
+      "license": "CC BY 4.0",
+      "rawFile": "uci_dropout.zip",
+      "rawSHA256": "e90e55fd65ec462ae283ebeb2cca409319e3460ed898d8754f62fb35cc83a65d",
+      "url": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+      "download": "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip"
+    },
+    {
+      "doi": "10.24432/C5TG7T",
+      "license": "CC BY 4.0",
+      "rawFile": "student_performance.zip",
+      "rawSHA256": "82ae9d66437b9808df42e8c89d2bb179c46e9cfbcf06f38abc1d20b3b747e177",
+      "url": "https://archive.ics.uci.edu/dataset/320/student+performance",
+      "download": "https://archive.ics.uci.edu/static/public/320/student+performance.zip"
+    }
+  ],
+  "datasets": [
+    {
+      "file": "uci_higher_education.csv",
+      "rows": 4424,
+      "columns": [
+        "record_id",
+        "application_mode",
+        "application_order",
+        "course_code",
+        "daytime",
+        "qualification_code",
+        "qualification_grade",
+        "admission_grade",
+        "semester1_grade",
+        "semester1_approved",
+        "observed_status"
+      ],
+      "sha256": "db053446ada889d7e28f697d567ab10ff4ac76450c0845542590fb82aac84112"
+    },
+    {
+      "file": "uci_school_math.csv",
+      "rows": 395,
+      "columns": [
+        "record_id",
+        "studytime",
+        "failures",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sha256": "7e2ca5a2c0b7266a5ae4190cafc9bb8c67cea22045acbd73feb41ae7e6414c6b"
+    },
+    {
+      "file": "uci_school_portuguese.csv",
+      "rows": 649,
+      "columns": [
+        "record_id",
+        "studytime",
+        "failures",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sha256": "6663156aef831a6589163d8c961cc7c4f961bc1b2763ef5380791387369a73c6"
+    }
+  ]
+}

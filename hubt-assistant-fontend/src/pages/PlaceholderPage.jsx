@@ -1,0 +1,3 @@
+import { ArrowLeft, Construction } from 'lucide-react'
+import { Link } from 'react-router-dom'
+export default function PlaceholderPage({ title, description }) { return <div className="placeholder-page"><div className="placeholder-card"><span className="placeholder-icon"><Construction size={27} /></span><span className="placeholder-kicker">HUBT ADMIN MODULE</span><h1>{title}</h1><p>{description}</p><p className="placeholder-note">Layout, đăng nhập JWT và backend connection đã hoàn thiện. Màn nghiệp vụ này sẽ dùng API tương ứng khi triển khai.</p><Link to="/admin" className="back-button"><ArrowLeft size={16} /> Về Dashboard</Link></div></div> }

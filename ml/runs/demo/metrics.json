@@ -1,0 +1,128 @@
+{
+  "datasetKind": "SYNTHETIC_DEMO",
+  "provenance": "Synthetic rule, not actual survey or admissions data",
+  "datasetSHA256": "57329327e2e5953be520d224828b1436231837c59ea5df4713a153852fa54d05",
+  "sklearnVersion": "1.8.0",
+  "candidateCount": 1000,
+  "majorCodes": [
+    "DEMO_ACCOUNTING",
+    "DEMO_BUSINESS",
+    "DEMO_DATA",
+    "DEMO_ENGLISH",
+    "DEMO_IT",
+    "DEMO_LAW",
+    "DEMO_MARKETING",
+    "DEMO_PHARMACY"
+  ],
+  "splits": {
+    "train": 640,
+    "validation": 160,
+    "test": 200
+  },
+  "validation": {
+    "LINEAR_REGRESSION": {
+      "mae": 2.2365055553054587,
+      "rmse": 2.894002838696202,
+      "r2": 0.8927017893765322,
+      "top1": 68.125,
+      "top3": 98.75,
+      "trainSeconds": 0.004469695000011598
+    },
+    "RANDOM_FOREST": {
+      "mae": 2.5273745593518706,
+      "rmse": 3.2083871748298654,
+      "r2": 0.870411876527601,
+      "top1": 66.25,
+      "top3": 97.5,
+      "trainSeconds": 1.227248908999968
+    },
+    "GRADIENT_BOOSTING": {
+      "mae": 2.6938209120549987,
+      "rmse": 3.3823324437217486,
+      "r2": 0.8562742799849894,
+      "top1": 65.625,
+      "top3": 95.0,
+      "trainSeconds": 0.7763836880000099
+    }
+  },
+  "test": {
+    "LINEAR_REGRESSION": {
+      "mae": 2.1427892872815777,
+      "rmse": 2.74867490965745,
+      "r2": 0.9050432694538103,
+      "top1": 60.5,
+      "top3": 94.5,
+      "trainSeconds": 0.004433706999975584,
+      "predictionSeconds": 0.00036543999999594234,
+      "portableMaxError": 2.842170943040401e-14
+    },
+    "RANDOM_FOREST": {
+      "mae": 2.4957039730950603,
+      "rmse": 3.1422983731387513,
+      "r2": 0.8785298888474187,
+      "top1": 51.0,
+      "top3": 90.5,
+      "trainSeconds": 1.4627226349999773,
+      "predictionSeconds": 0.02899132799996096,
+      "portableMaxError": 8.526512829121202e-14
+    },
+    "GRADIENT_BOOSTING": {
+      "mae": 2.690667794155929,
+      "rmse": 3.353450038754974,
+      "r2": 0.8618611114879298,
+      "top1": 50.5,
+      "top3": 91.0,
+      "trainSeconds": 0.9399489210001093,
+      "predictionSeconds": 0.0025092650000715366,
+      "portableMaxError": 1.1368683772161603e-13
+    }
+  },
+  "selected": "LINEAR_REGRESSION",
+  "ablation": {
+    "THPT": {
+      "mae": 3.878857080048795,
+      "rmse": 4.80948592646855,
+      "r2": 0.7175129347941477,
+      "top1": 36.0,
+      "top3": 68.5
+    },
+    "DISC": {
+      "mae": 6.5800665746673115,
+      "rmse": 8.135062511604698,
+      "r2": 0.18385353914683306,
+      "top1": 56.99999999999999,
+      "top3": 92.0
+    },
+    "THPT_DISC": {
+      "mae": 2.1427892872815777,
+      "rmse": 2.74867490965745,
+      "r2": 0.9050432694538103,
+      "top1": 60.5,
+      "top3": 94.5
+    }
+  },
+  "featureImportance": {
+    "RANDOM_FOREST": {
+      "math": 0.26728545765794787,
+      "literature": 0.15782607312529384,
+      "english": 0.18529294667833265,
+      "physics": 0.08085668855646523,
+      "chemistry": 0.08987006535808675,
+      "d": 0.034358508359986474,
+      "i": 0.05806154098400686,
+      "s": 0.04712992505848909,
+      "c": 0.07931879422139126
+    },
+    "GRADIENT_BOOSTING": {
+      "math": 0.25797062326345244,
+      "literature": 0.15918568539388558,
+      "english": 0.18100909243041124,
+      "physics": 0.08905653232107022,
+      "chemistry": 0.08944955257016572,
+      "d": 0.032729069204740856,
+      "i": 0.059862494261368984,
+      "s": 0.046609434763583646,
+      "c": 0.08412751579132134
+    }
+  }
+}

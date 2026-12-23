@@ -1,0 +1,473 @@
+
+/* ==========================================================
+   HUBT v12 — DISC ADMIN PAGE
+   Directly imported by DiscAdminPage.jsx.
+   This file intentionally owns the whole DISC layout so the
+   page cannot break when global admin CSS order changes.
+   ========================================================== */
+
+.module-page:has(.disc-admin-grid){
+  min-width:0;
+}
+
+.disc-admin-grid,
+.disc-admin-grid *,
+.disc-admin-grid *::before,
+.disc-admin-grid *::after{
+  box-sizing:border-box;
+}
+
+.disc-admin-grid{
+  width:100%;
+  min-width:0;
+  display:grid !important;
+  grid-template-columns:minmax(260px,300px) minmax(0,1fr) !important;
+  gap:16px !important;
+  align-items:start !important;
+}
+
+.disc-test-list,
+.disc-question-panel{
+  min-width:0 !important;
+  overflow:hidden !important;
+  border:1px solid #dfe8e4 !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  box-shadow:0 8px 24px rgba(19,64,48,.035) !important;
+}
+
+.disc-test-list{
+  min-height:560px !important;
+}
+
+.disc-question-panel{
+  min-height:560px !important;
+}
+
+/* ---------- section headers ---------- */
+
+.disc-section-head{
+  width:100% !important;
+  min-height:68px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  padding:13px 15px !important;
+  border-bottom:1px solid #e7eeea !important;
+  background:#fff !important;
+}
+
+.disc-section-head>div:first-child{
+  min-width:0 !important;
+  flex:1 1 auto !important;
+  display:block !important;
+}
+
+.disc-section-head>div:first-child>strong{
+  display:block !important;
+  color:#172d45 !important;
+  font-size:13px !important;
+  line-height:1.35 !important;
+  font-weight:850 !important;
+}
+
+.disc-section-head>div:first-child>span{
+  display:block !important;
+  margin-top:4px !important;
+  color:#86938d !important;
+  font-size:9px !important;
+  line-height:1.4 !important;
+}
+
+.disc-question-toolbar{
+  align-items:flex-start !important;
+  flex-wrap:nowrap !important;
+}
+
+.disc-toolbar-actions{
+  flex:0 1 auto !important;
+  max-width:730px !important;
+  min-width:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:7px !important;
+  flex-wrap:wrap !important;
+}
+
+.disc-toolbar-actions .crud-btn{
+  width:auto !important;
+  min-width:0 !important;
+  min-height:36px !important;
+  padding:0 11px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  white-space:nowrap !important;
+  border-radius:9px !important;
+}
+
+.disc-toolbar-actions>a.crud-btn{
+  text-decoration:none !important;
+}
+
+.disc-toolbar-actions>button:not(.crud-btn){
+  width:36px !important;
+  min-width:36px !important;
+  height:36px !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid #dce6e1 !important;
+  border-radius:9px !important;
+  background:#fff !important;
+  color:#167b5c !important;
+}
+
+.disc-toolbar-actions>button:not(.crud-btn).danger{
+  color:#d84141 !important;
+}
+
+.disc-add-question{
+  background:#07825a !important;
+  color:#fff !important;
+  border-color:#07825a !important;
+}
+
+/* ---------- import instruction banner ---------- */
+
+.disc-import-hint{
+  width:calc(100% - 28px) !important;
+  margin:12px 14px 5px !important;
+  min-height:64px !important;
+  display:grid !important;
+  grid-template-columns:40px minmax(0,1fr) !important;
+  gap:11px !important;
+  align-items:center !important;
+  padding:11px 13px !important;
+  border:1px solid #bcdff5 !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg,#eff8ff,#f8fcff) !important;
+}
+
+.disc-import-hint>svg{
+  width:38px !important;
+  height:38px !important;
+  padding:9px !important;
+  border-radius:50% !important;
+  background:#218be8 !important;
+  color:#fff !important;
+  stroke-width:2 !important;
+}
+
+.disc-import-hint>div{
+  min-width:0 !important;
+  display:block !important;
+}
+
+.disc-import-hint strong{
+  display:block !important;
+  margin:0 0 4px !important;
+  color:#15334e !important;
+  font-size:12px !important;
+  line-height:1.35 !important;
+  font-weight:850 !important;
+}
+
+.disc-import-hint span{
+  display:block !important;
+  margin:0 !important;
+  color:#667d8e !important;
+  font-size:9.5px !important;
+  line-height:1.5 !important;
+  white-space:normal !important;
+}
+
+/* ---------- left test selector ---------- */
+
+.disc-test-items{
+  padding:10px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+}
+
+.disc-test-item{
+  width:100% !important;
+  min-width:0 !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  gap:7px 9px !important;
+  padding:12px !important;
+  border:1px solid #dde8e3 !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  text-align:left !important;
+}
+
+.disc-test-item.active{
+  border-color:#75c4a9 !important;
+  background:linear-gradient(135deg,#f0faf6,#f8fdfb) !important;
+  box-shadow:0 0 0 2px rgba(9,128,89,.055) !important;
+}
+
+.disc-test-item>div{
+  min-width:0 !important;
+}
+
+.disc-test-item>div>strong{
+  display:block !important;
+  overflow:hidden !important;
+  color:#18382d !important;
+  font-size:10.5px !important;
+  line-height:1.4 !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+
+.disc-test-item>div>span,
+.disc-test-item>small{
+  color:#81908a !important;
+  font-size:8.2px !important;
+}
+
+.disc-test-item>small{
+  grid-column:1/-1 !important;
+}
+
+/* ---------- questions ---------- */
+
+.disc-question-list{
+  min-width:0 !important;
+  padding:10px 12px 15px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+}
+
+.disc-question-card{
+  width:100% !important;
+  min-width:0 !important;
+  display:grid !important;
+  grid-template-columns:38px minmax(0,1fr) auto auto !important;
+  gap:10px !important;
+  align-items:start !important;
+  padding:11px 12px !important;
+  border:1px solid #e1e9e5 !important;
+  border-radius:13px !important;
+  background:#fff !important;
+}
+
+.disc-question-index{
+  width:34px !important;
+  height:34px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:10px !important;
+  background:#e7f6ef !important;
+  color:#087a55 !important;
+  font-size:10px !important;
+  font-weight:900 !important;
+}
+
+.disc-question-copy{
+  min-width:0 !important;
+}
+
+.disc-question-copy>strong{
+  display:block !important;
+  color:#1d3248 !important;
+  font-size:10.4px !important;
+  line-height:1.45 !important;
+  font-weight:800 !important;
+  white-space:normal !important;
+}
+
+.disc-choice-preview{
+  min-width:0 !important;
+  margin-top:7px !important;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:5px 13px !important;
+}
+
+.disc-choice-preview>span{
+  min-width:0 !important;
+  display:grid !important;
+  grid-template-columns:22px minmax(0,1fr) !important;
+  gap:6px !important;
+  align-items:start !important;
+  color:#73827c !important;
+  font-size:8.2px !important;
+  line-height:1.4 !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+}
+
+.disc-choice-preview>span>b{
+  width:20px !important;
+  height:20px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:6px !important;
+  background:#e8f6ef !important;
+  color:#087a55 !important;
+  font-size:7.5px !important;
+}
+
+/* actions on every question */
+.disc-question-card>.crud-actions{
+  display:flex !important;
+  gap:5px !important;
+}
+
+.disc-question-card>.crud-actions button{
+  width:34px !important;
+  height:34px !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid #dce6e1 !important;
+  border-radius:9px !important;
+  background:#fff !important;
+}
+
+/* ---------- import modal ---------- */
+
+.disc-import-modal{
+  min-width:0 !important;
+}
+
+.disc-import-summary{
+  display:grid !important;
+  grid-template-columns:repeat(3,1fr) !important;
+  gap:9px !important;
+  margin-bottom:12px !important;
+}
+
+.disc-import-summary>div{
+  min-height:70px !important;
+  padding:10px !important;
+  display:grid !important;
+  place-content:center !important;
+  border:1px solid #dce8e2 !important;
+  border-radius:11px !important;
+  background:#f8fcfa !important;
+  text-align:center !important;
+}
+
+.disc-import-summary strong,
+.disc-import-summary span{
+  display:block !important;
+}
+
+.disc-import-summary strong{
+  color:#087a55 !important;
+  font-size:19px !important;
+}
+
+.disc-import-summary span{
+  color:#7e8d86 !important;
+  font-size:8.5px !important;
+}
+
+.disc-import-errors,
+.disc-import-ok{
+  border-radius:11px !important;
+  padding:11px !important;
+  font-size:9px !important;
+  line-height:1.5 !important;
+}
+
+.disc-import-errors{
+  border:1px solid #f0caca !important;
+  background:#fff5f5 !important;
+  color:#b13c3c !important;
+}
+
+.disc-import-ok{
+  border:1px solid #c8e8d8 !important;
+  background:#f0faf5 !important;
+  color:#187652 !important;
+}
+
+.disc-import-replace{
+  margin:12px 0 !important;
+  display:flex !important;
+  gap:8px !important;
+  align-items:flex-start !important;
+}
+
+.disc-import-preview{
+  max-height:290px !important;
+  overflow:auto !important;
+  border:1px solid #e0e8e4 !important;
+  border-radius:11px !important;
+}
+
+.disc-import-preview-row{
+  display:grid !important;
+  grid-template-columns:44px minmax(0,1fr) !important;
+  gap:8px !important;
+  padding:8px 10px !important;
+  border-top:1px solid #edf1ef !important;
+}
+
+/* ---------- responsive ---------- */
+
+@media(max-width:1250px){
+  .disc-admin-grid{
+    grid-template-columns:260px minmax(0,1fr) !important;
+  }
+
+  .disc-question-toolbar{
+    flex-direction:column !important;
+  }
+
+  .disc-toolbar-actions{
+    width:100% !important;
+    max-width:none !important;
+    justify-content:flex-start !important;
+  }
+}
+
+@media(max-width:1000px){
+  .disc-admin-grid{
+    grid-template-columns:1fr !important;
+  }
+
+  .disc-test-list{
+    min-height:auto !important;
+  }
+
+  .disc-test-items{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media(max-width:680px){
+  .disc-test-items{
+    grid-template-columns:1fr !important;
+  }
+
+  .disc-choice-preview{
+    grid-template-columns:1fr !important;
+  }
+
+  .disc-question-card{
+    grid-template-columns:34px minmax(0,1fr) !important;
+  }
+
+  .disc-question-card>.module-status-pill,
+  .disc-question-card>.crud-actions{
+    grid-column:2 !important;
+  }
+
+  .disc-import-summary{
+    grid-template-columns:1fr !important;
+  }
+}

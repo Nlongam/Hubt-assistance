@@ -1,0 +1,388 @@
+{
+  "kind": "PUBLIC_RESEARCH_REFERENCE",
+  "sklearnVersion": "1.8.0",
+  "seed": 42,
+  "sources": [
+    {
+      "doi": "10.24432/C5MC89",
+      "license": "CC BY 4.0",
+      "rawFile": "uci_dropout.zip",
+      "rawSHA256": "e90e55fd65ec462ae283ebeb2cca409319e3460ed898d8754f62fb35cc83a65d",
+      "url": "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success",
+      "download": "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip"
+    },
+    {
+      "doi": "10.24432/C5TG7T",
+      "license": "CC BY 4.0",
+      "rawFile": "student_performance.zip",
+      "rawSHA256": "82ae9d66437b9808df42e8c89d2bb179c46e9cfbcf06f38abc1d20b3b747e177",
+      "url": "https://archive.ics.uci.edu/dataset/320/student+performance",
+      "download": "https://archive.ics.uci.edu/static/public/320/student+performance.zip"
+    }
+  ],
+  "datasets": [
+    {
+      "file": "uci_higher_education.csv",
+      "rows": 4424,
+      "columns": [
+        "record_id",
+        "application_mode",
+        "application_order",
+        "course_code",
+        "daytime",
+        "qualification_code",
+        "qualification_grade",
+        "admission_grade",
+        "semester1_grade",
+        "semester1_approved",
+        "observed_status"
+      ],
+      "sha256": "db053446ada889d7e28f697d567ab10ff4ac76450c0845542590fb82aac84112"
+    },
+    {
+      "file": "uci_school_math.csv",
+      "rows": 395,
+      "columns": [
+        "record_id",
+        "studytime",
+        "failures",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sha256": "7e2ca5a2c0b7266a5ae4190cafc9bb8c67cea22045acbd73feb41ae7e6414c6b"
+    },
+    {
+      "file": "uci_school_portuguese.csv",
+      "rows": 649,
+      "columns": [
+        "record_id",
+        "studytime",
+        "failures",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "sha256": "6663156aef831a6589163d8c961cc7c4f961bc1b2763ef5380791387369a73c6"
+    }
+  ],
+  "grade": {
+    "n": 4424,
+    "splits": {
+      "train": 2831,
+      "validation": 708,
+      "development": 3539,
+      "test": 885
+    },
+    "features": [
+      "qualification_grade",
+      "admission_grade",
+      "application_order",
+      "qualification_code",
+      "application_mode",
+      "daytime",
+      "course_code"
+    ],
+    "target": "semester1_grade",
+    "selected": "LINEAR_REGRESSION",
+    "validation": {
+      "LINEAR_REGRESSION": {
+        "mae": 2.6158568146711105,
+        "rmse": 3.910819520758463,
+        "r2": 0.28681755605464143,
+        "trainSeconds": 0.0118
+      },
+      "RANDOM_FOREST": {
+        "mae": 2.687841499354918,
+        "rmse": 4.026010178881961,
+        "r2": 0.24418617356608008,
+        "trainSeconds": 0.3647
+      },
+      "GRADIENT_BOOSTING": {
+        "mae": 2.671130944051215,
+        "rmse": 3.9424598107898916,
+        "r2": 0.2752309405305362,
+        "trainSeconds": 0.2851
+      }
+    },
+    "test": {
+      "LINEAR_REGRESSION": {
+        "mae": 2.8924724434715285,
+        "rmse": 4.498726333781906,
+        "r2": 0.1299391695077592,
+        "trainSeconds": 0.0096
+      },
+      "RANDOM_FOREST": {
+        "mae": 2.9791740484221534,
+        "rmse": 4.612562123336387,
+        "r2": 0.08535003034794297,
+        "trainSeconds": 0.4083
+      },
+      "GRADIENT_BOOSTING": {
+        "mae": 2.9082074267622113,
+        "rmse": 4.519692466132092,
+        "r2": 0.12181050517979386,
+        "trainSeconds": 0.3456
+      }
+    },
+    "meanBaseline": {
+      "mae": 3.4845819678908025,
+      "rmse": 4.823511991902598,
+      "r2": -0.00022381935259896402
+    },
+    "targetZeroCount": 718
+  },
+  "ranking": {
+    "n": 4424,
+    "splits": {
+      "train": 2831,
+      "validation": 708,
+      "development": 3539,
+      "test": 885
+    },
+    "features": [
+      "qualification_grade",
+      "admission_grade",
+      "application_order",
+      "qualification_code",
+      "application_mode",
+      "daytime"
+    ],
+    "target": "observed course code (not suitability)",
+    "courseCount": 17,
+    "courseCounts": {
+      "33": 12,
+      "171": 215,
+      "8014": 215,
+      "9003": 210,
+      "9070": 226,
+      "9085": 337,
+      "9119": 170,
+      "9130": 141,
+      "9147": 380,
+      "9238": 355,
+      "9254": 252,
+      "9500": 766,
+      "9556": 86,
+      "9670": 268,
+      "9773": 331,
+      "9853": 192,
+      "9991": 268
+    },
+    "courseNames": {
+      "33": "Biofuel Production Technologies",
+      "171": "Animation and Multimedia Design",
+      "8014": "Social Service (evening)",
+      "9003": "Agronomy",
+      "9070": "Communication Design",
+      "9085": "Veterinary Nursing",
+      "9119": "Informatics Engineering",
+      "9130": "Equinculture",
+      "9147": "Management",
+      "9238": "Social Service",
+      "9254": "Tourism",
+      "9500": "Nursing",
+      "9556": "Oral Hygiene",
+      "9670": "Advertising and Marketing Management",
+      "9773": "Journalism and Communication",
+      "9853": "Basic Education",
+      "9991": "Management (evening)"
+    },
+    "selected": "GRADIENT_BOOSTING",
+    "validation": {
+      "LINEAR_REGRESSION": {
+        "top1": 26.836158192090398,
+        "top3": 52.54237288135594,
+        "trainSeconds": 0.0075
+      },
+      "RANDOM_FOREST": {
+        "top1": 26.836158192090398,
+        "top3": 51.69491525423729,
+        "trainSeconds": 0.3652
+      },
+      "GRADIENT_BOOSTING": {
+        "top1": 27.82485875706215,
+        "top3": 52.68361581920904,
+        "trainSeconds": 3.6365
+      }
+    },
+    "test": {
+      "LINEAR_REGRESSION": {
+        "top1": 26.55367231638418,
+        "top3": 52.31638418079096,
+        "trainSeconds": 0.0081
+      },
+      "RANDOM_FOREST": {
+        "top1": 28.361581920903955,
+        "top3": 52.655367231638415,
+        "trainSeconds": 0.4222
+      },
+      "GRADIENT_BOOSTING": {
+        "top1": 28.474576271186443,
+        "top3": 55.254237288135585,
+        "trainSeconds": 4.3327
+      }
+    },
+    "frequencyBaseline": {
+      "top1": 17.28813559322034,
+      "top3": 33.89830508474576
+    }
+  },
+  "school": {
+    "math": {
+      "n": 395,
+      "splits": {
+        "train": 252,
+        "validation": 64,
+        "development": 316,
+        "test": 79
+      },
+      "features": [
+        "G1",
+        "G2",
+        "studytime",
+        "failures"
+      ],
+      "target": "G3",
+      "selected": "RANDOM_FOREST",
+      "validation": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.9626796689498434,
+          "rmse": 1.5762575255213833,
+          "r2": 0.8269592672485138,
+          "trainSeconds": 0.0022
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.9382543834076459,
+          "rmse": 1.5599032438989762,
+          "r2": 0.8305313687373743,
+          "trainSeconds": 0.08
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.9207225663201221,
+          "rmse": 1.5808679103434562,
+          "r2": 0.8259455355809988,
+          "trainSeconds": 0.0333
+        }
+      },
+      "test": {
+        "LINEAR_REGRESSION": {
+          "mae": 1.2692146269957394,
+          "rmse": 2.106290106071007,
+          "r2": 0.7836406835383487,
+          "trainSeconds": 0.0021
+        },
+        "RANDOM_FOREST": {
+          "mae": 1.3302063408143923,
+          "rmse": 2.1664365149531752,
+          "r2": 0.7711077125566103,
+          "trainSeconds": 0.0794
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 1.326504491366997,
+          "rmse": 2.172908365795553,
+          "r2": 0.7697381184047559,
+          "trainSeconds": 0.0375
+        }
+      },
+      "meanBaseline": {
+        "mae": 3.64585002403461,
+        "rmse": 4.550180652162387,
+        "r2": -0.009709643515769084
+      },
+      "targetZeroCount": 38
+    },
+    "portuguese": {
+      "n": 649,
+      "splits": {
+        "train": 415,
+        "validation": 104,
+        "development": 519,
+        "test": 130
+      },
+      "features": [
+        "G1",
+        "G2",
+        "studytime",
+        "failures"
+      ],
+      "target": "G3",
+      "selected": "LINEAR_REGRESSION",
+      "validation": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.7871503369148936,
+          "rmse": 1.1461236538946664,
+          "r2": 0.8427756655077365,
+          "trainSeconds": 0.0023
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.7518188247648327,
+          "rmse": 1.1519041323021426,
+          "r2": 0.8411857433107267,
+          "trainSeconds": 0.0795
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.7782654737458039,
+          "rmse": 1.2105519072663846,
+          "r2": 0.8246024000715435,
+          "trainSeconds": 0.0365
+        }
+      },
+      "test": {
+        "LINEAR_REGRESSION": {
+          "mae": 0.7427704503239382,
+          "rmse": 1.1556624030021008,
+          "r2": 0.8630440434325455,
+          "trainSeconds": 0.0023
+        },
+        "RANDOM_FOREST": {
+          "mae": 0.7984481114525602,
+          "rmse": 1.2972808614553708,
+          "r2": 0.8274213853661151,
+          "trainSeconds": 0.087
+        },
+        "GRADIENT_BOOSTING": {
+          "mae": 0.7624527715684317,
+          "rmse": 1.3118545086530604,
+          "r2": 0.8235221107700066,
+          "trainSeconds": 0.0384
+        }
+      },
+      "meanBaseline": {
+        "mae": 2.3946050096339113,
+        "rmse": 3.1725903070595547,
+        "r2": -0.032159804579835916
+      },
+      "targetZeroCount": 15
+    }
+  },
+  "gradeAblation": {
+    "algorithm": "LINEAR_REGRESSION",
+    "test": {
+      "ACADEMIC_GRADES": {
+        "mae": 3.4725921944214964,
+        "rmse": 4.815504810457802,
+        "r2": 0.003094230253785857
+      },
+      "ENROLLMENT_CONTEXT": {
+        "mae": 2.9283424425648015,
+        "rmse": 4.5255612711017354,
+        "r2": 0.11952837245257453
+      },
+      "COMBINED": {
+        "mae": 2.8924724434715285,
+        "rmse": 4.498726333781906,
+        "r2": 0.1299391695077592
+      }
+    },
+    "nTest": 885
+  },
+  "gradeExample": {
+    "recordId": "UCI697-1256",
+    "courseCode": 9130,
+    "qualificationGrade": 133.1,
+    "admissionGrade": 110.0,
+    "actual": 0.0,
+    "prediction": 8.097028071301223
+  }
+}

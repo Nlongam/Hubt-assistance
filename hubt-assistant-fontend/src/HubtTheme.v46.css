@@ -1,0 +1,54 @@
+/* Unified public/candidate/auth typography and motion */
+:root{font-family:"HUBT Inter",Inter,"Segoe UI",Arial,sans-serif}
+body,button,input,textarea,select{font-family:inherit}
+.ps-site,.hauth,.hauth-layout,.hauth-shell,.hubt-login-v17,.ml42-page{font-family:"HUBT Inter",Inter,"Segoe UI",Arial,sans-serif}
+.ps-site button,.ps-site input,.ps-site textarea,.ps-site select{font-family:inherit}
+.ps-site--workspace .ps-header__inner{max-width:1530px!important}
+.ps-site--workspace .ps-brand__copy{border-left:1px solid #d9e1dc;padding-left:13px}
+.ps-site--workspace .ps-header__actions .ps-profile-avatar{background:#146641!important;color:#fff!important}
+.ps-site--workspace .ps-header__actions .ps-profile-copy strong{max-width:130px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#203b2c}
+.ps-site--workspace .ps-header__actions .h45-account-toggle{min-height:44px}
+.ps-site--workspace .cw-navigation{background:#fff}
+.ps-site--workspace .cw-navigation-inner{max-width:1466px}
+.cw-shell .cw-page,.cw-shell .hr41-page,.cw-shell .ml42-page,.cw-shell .candidate-profile-page{max-width:1440px}
+.cw-shell .cw-disc-page{max-width:1080px}
+.cw-shell .cw-page-title h1,.cw-shell .candidate-profile-page h1,.cw-shell .hr41-page h1{font-size:30px!important}
+.cw-shell .cw-page,.cw-shell .hr41-page,.cw-shell .candidate-profile-page{animation:hubt-v46-reveal .28s ease both}
+.cw-shell .candidate-profile-page .candidate-profile-layout{display:block}
+.cw-shell .candidate-profile-page .candidate-profile-card{width:100%;max-width:100%;min-width:0;border-radius:16px}
+.cw-shell .candidate-profile-page .candidate-profile-hero{background:#eaf2e7;border:1px solid #dbe5db;border-radius:16px;padding:20px 24px;box-shadow:none;min-height:0}
+.cw-shell .candidate-profile-hero h1{font-size:29px!important;letter-spacing:-.6px}
+.cw-shell .candidate-profile-hero>div>span{font-weight:700;letter-spacing:.02em}
+.cw-shell .candidate-profile-card input,.cw-shell .candidate-profile-card select,.cw-shell .candidate-profile-card textarea{font-size:14px;border-radius:10px}
+.cw-shell .cw-step-card,.cw-shell .hr41-major{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.cw-shell .cw-step-card:hover,.cw-shell .hr41-major:hover{transform:translateY(-2px);box-shadow:0 6px 18px #173f2b0a;border-color:#a9c8b1}
+.cw-shell .cw-card{box-shadow:none}
+.cw-shell .hr41-top-score .hr41-fit strong,.cw-shell .hr41-inline-score strong{font-weight:700}
+.ps-site:not(.ps-site--workspace){background:#f5f7f6}
+.ps-site .hubt-admission-page,.ps-site .hubt-major-catalog{max-width:1466px}
+.ps-site .hubt-admission-hero,.ps-site .hubt-major-catalog__hero{background:#eaf2e6;border:1px solid #dbe6da;border-radius:22px;min-height:205px;box-shadow:none}
+.ps-site .hubt-admission-hero h1,.ps-site .hubt-major-catalog__hero h1{color:#1e362b!important;font-size:clamp(29px,3.2vw,44px)!important;font-weight:700!important;letter-spacing:-1px!important;line-height:1.16!important}
+.ps-site .hubt-admission-hero h1 em,.ps-site .hubt-major-catalog__hero h1 em{color:#106940;font-style:normal}
+.ps-site .hubt-admission-filter{border-radius:15px;box-shadow:0 8px 28px #1b4c3110}
+.ps-site .hubt-admission-card{border-radius:15px;box-shadow:none}
+.ps-site .hubt-admission-card:hover{box-shadow:0 8px 24px #194a3112}
+.ps-site .hubt-admission-submit{background:#126641;box-shadow:none;border-radius:10px;font-weight:700}
+.ps-site .hubt-admission-results__head h2{font-weight:700;color:#203b2c}
+.ps-site .ps-footer,.ps-site .ps-footer__main,.ps-site .ps-footer__bottom{width:100%;max-width:none}
+.ps-site .ps-footer__main{padding-left:max(28px,calc((100% - 1466px)/2));padding-right:max(28px,calc((100% - 1466px)/2))}
+@keyframes hubt-v46-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.cw-shell .cw-page-title h1,.cw-shell .candidate-profile-page h1,.cw-shell .hr41-page h1{font-size:24px!important}.cw-shell .candidate-profile-page .candidate-profile-hero{padding:16px}.cw-shell .candidate-profile-hero h1{font-size:24px!important}.ps-site--workspace .ps-brand__copy{padding-left:7px}.ps-site--workspace .ps-header__actions .ps-profile-copy{display:none}.ps-site--workspace .h45-account-toggle{gap:5px}.ps-site .ps-footer__main{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.ps-site *,.ps-site *::before,.ps-site *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.h45-account-panel{max-height:min(75vh,480px);overflow-y:auto}
+@media(max-width:640px){.ml42-page .ml42-split{display:grid;grid-template-columns:1fr;gap:3px}.ml42-page .ml42-split>div{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:8px 11px;font-size:12px}.ml42-page .ml42-split b{font-size:12px}}
+
+/* V4.7 — prevent a tall source PNG from overflowing its grid track.
+   Original HUBT artwork is unmodified; the full file fits inside the logo slot. */
+.ps-site .ps-header .ps-brand__logo{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;width:78px!important;height:65px!important;min-width:0!important;min-height:0!important;flex:0 0 78px!important;padding:0!important}
+.ps-site .ps-header .ps-brand__logo img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+.ps-site.ps-site--chat.ps-site--workspace .ps-header,.ps-site.ps-site--chat.ps-site--workspace .ps-header__inner{height:64px!important}
+.ps-site--chat .ps-header .ps-brand__logo{width:68px!important;height:56px!important;flex-basis:68px!important}
+.ps-site--chat .ps-nav{top:64px!important}
+.ps-site--chat .cw-shell.cw-chat,.ps-site--chat .cw-content{background:white}
+@media(max-width:760px){.ps-site .ps-header .ps-brand__logo{width:56px!important;height:47px!important;flex-basis:56px!important}.ps-site--chat .ps-header .ps-brand__logo{width:54px!important;height:45px!important;flex-basis:54px!important}}

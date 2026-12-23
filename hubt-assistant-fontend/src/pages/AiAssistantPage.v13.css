@@ -1,0 +1,187 @@
+
+/* ==========================================================
+   HUBT v13 — AI ADMIN
+   Imported directly by AiAssistantPage.jsx
+   ========================================================== */
+
+.ai-admin-page,
+.ai-admin-page *,
+.ai-admin-page *::before,
+.ai-admin-page *::after{
+  box-sizing:border-box;
+}
+
+.ai-admin-page{
+  min-width:0;
+}
+
+.ai-admin-page .module-stat-grid{
+  margin-bottom:16px;
+}
+
+.ai-admin-health{
+  width:100%;
+  min-width:0;
+  min-height:92px;
+  margin:0 0 18px;
+  padding:15px 17px;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  border:1px solid #dbe9e2 !important;
+  border-radius:16px !important;
+  background:
+    radial-gradient(circle at 92% 5%,rgba(255,202,47,.14),transparent 27%),
+    radial-gradient(circle at 4% 100%,rgba(10,144,94,.08),transparent 30%),
+    linear-gradient(135deg,#f5fcf8,#fff) !important;
+  box-shadow:0 8px 26px rgba(23,65,51,.035) !important;
+}
+
+.ai-admin-health>div:first-child{
+  min-width:0;
+  display:grid !important;
+  grid-template-columns:16px minmax(0,1fr) !important;
+  gap:11px !important;
+  align-items:center !important;
+}
+
+.ai-admin-health>div:first-child>div{
+  min-width:0;
+}
+
+.ai-admin-health strong,
+.ai-admin-health small{
+  display:block !important;
+}
+
+.ai-admin-health strong{
+  color:#173d30 !important;
+  font-size:12px !important;
+  line-height:1.35 !important;
+  font-weight:850 !important;
+}
+
+.ai-admin-health small{
+  margin-top:4px !important;
+  color:#809089 !important;
+  font-size:8.7px !important;
+  line-height:1.4 !important;
+}
+
+.ai-provider-dot{
+  width:13px !important;
+  height:13px !important;
+  border-radius:50% !important;
+  display:block !important;
+}
+
+.ai-provider-dot.ready{
+  background:#16ae70 !important;
+  box-shadow:0 0 0 5px rgba(22,174,112,.11) !important;
+}
+
+.ai-provider-dot.fallback{
+  background:#e0a31a !important;
+  box-shadow:0 0 0 5px rgba(224,163,26,.12) !important;
+}
+
+.ai-health-metrics{
+  flex:0 0 auto;
+  min-width:0;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(105px,1fr)) !important;
+  gap:8px !important;
+}
+
+.ai-health-metrics>span{
+  min-width:0 !important;
+  min-height:57px !important;
+  padding:9px 11px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  border:1px solid #e2ebe6 !important;
+  border-radius:11px !important;
+  background:rgba(255,255,255,.90) !important;
+  color:#819089 !important;
+  font-size:8px !important;
+  line-height:1.2 !important;
+}
+
+.ai-health-metrics>span>b{
+  display:block !important;
+  margin-top:5px !important;
+  color:#183c30 !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+
+.ai-admin-page .module-section-heading{
+  width:100%;
+  min-width:0;
+  margin:0 0 9px;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+}
+
+.ai-admin-page .module-section-heading>div{
+  min-width:0;
+}
+
+.ai-admin-page .module-section-heading strong,
+.ai-admin-page .module-section-heading span{
+  display:block !important;
+}
+
+.ai-admin-page .module-section-heading strong{
+  color:#203b31 !important;
+  font-size:11px !important;
+}
+
+.ai-admin-page .module-section-heading>div>span{
+  margin-top:3px !important;
+  color:#87948e !important;
+  font-size:8.5px !important;
+}
+
+.ai-admin-page .data-source-pill{
+  flex:0 0 auto;
+  max-width:100%;
+  padding:6px 9px !important;
+  border:1px solid #cfe4d9 !important;
+  border-radius:999px !important;
+  background:#f3faf6 !important;
+  color:#318063 !important;
+  font-size:7.5px !important;
+  white-space:nowrap !important;
+}
+
+@media(max-width:900px){
+  .ai-admin-health{
+    align-items:flex-start !important;
+    flex-direction:column !important;
+  }
+
+  .ai-health-metrics{
+    width:100% !important;
+  }
+}
+
+@media(max-width:620px){
+  .ai-health-metrics{
+    grid-template-columns:1fr !important;
+  }
+
+  .ai-admin-page .module-section-heading{
+    align-items:flex-start !important;
+    flex-direction:column !important;
+  }
+
+  .ai-admin-page .data-source-pill{
+    white-space:normal !important;
+  }
+}

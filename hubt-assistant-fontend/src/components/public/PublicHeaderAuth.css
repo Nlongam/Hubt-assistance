@@ -1,0 +1,8 @@
+.ps-header .ps-header__actions--guest{white-space:nowrap;gap:8px}
+.ps-header .ps-register-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;height:38px;border:1px solid #a2cbb9;border-radius:12px;background:#fff;color:#08795d;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap;transition:background .18s}
+.ps-header .ps-register-btn:hover{background:#e8f5ee}
+.ps-header .ps-register-mobile{display:none}
+@media(min-width:1025px) and (max-width:1280px){.ps-header .ps-header__actions--guest>.ps-icon-btn{display:none}.ps-header .ps-nav{gap:12px!important}.ps-header .ps-header__inner{gap:12px!important}.ps-header .ps-brand{min-width:0!important}.ps-header .ps-brand__copy small{display:none}}
+@media(max-width:1024px){.ps-header .ps-register-btn{display:none}.ps-header .ps-register-mobile{display:block}.ps-header .ps-header__actions--guest{min-width:0!important}.ps-header .ps-header__actions--guest>.ps-icon-btn{display:none}}
+@media(max-width:760px){.ps-header .ps-header__inner{gap:8px!important}.ps-header .ps-login-btn{padding:0 8px!important}.ps-header .ps-login-btn svg{display:none}}
+@media(max-width:1024px){.ps-header .ps-mobile-menu{display:grid;margin-left:auto}.ps-header .ps-nav{position:fixed;top:64px;left:12px;right:12px;background:#fff;border:1px solid #dbe5df;border-radius:16px;box-shadow:0 10px 30px #113e2619;padding:10px;display:none;flex-direction:column;align-items:stretch;z-index:80}.ps-header .ps-nav.is-open{display:flex}.ps-header .ps-nav a{padding:10px 12px!important}.ps-header .ps-brand{min-width:0!important}}

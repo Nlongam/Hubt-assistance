@@ -70,6 +70,12 @@ public class CandidateAcademicProfile {
     )
     private BigDecimal foreignLanguageScore;
 
+    @Column(name = "physics_score", precision = 4, scale = 2)
+    private BigDecimal physicsScore;
+
+    @Column(name = "chemistry_score", precision = 4, scale = 2)
+    private BigDecimal chemistryScore;
+
     @Column(
             name = "natural_science_score",
             precision = 4,

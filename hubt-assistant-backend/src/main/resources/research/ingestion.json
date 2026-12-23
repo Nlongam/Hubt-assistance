@@ -1,0 +1,14 @@
+{
+  "datasetKind": "SYNTHETIC_BENCHMARK",
+  "rows": 100000,
+  "chunkSize": 10000,
+  "batches": 10,
+  "validRows": 100000,
+  "invalidRows": 0,
+  "bytes": 16525833,
+  "writeSeconds": 0.945317098999908,
+  "readSeconds": 0.07757364199994754,
+  "rowsPerSecond": 1289097.655103877,
+  "meanMath": 4.991636921211541,
+  "scope": "Single-node CSV ingestion; not distributed big data or model training"
+}

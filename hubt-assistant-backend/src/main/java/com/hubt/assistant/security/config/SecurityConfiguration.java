@@ -1,6 +1,12 @@
 package com.hubt.assistant.security.config;
 
 import com.hubt.assistant.security.jwt.JwtAuthenticationFilter;
+import com.hubt.assistant.common.api.ApiErrorResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.time.Instant;
+import java.util.Map;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,6 +31,7 @@ public class SecurityConfiguration {
 
     private final JwtAuthenticationFilter
             jwtAuthenticationFilter;
+    private final ObjectMapper objectMapper;
 
 
     @Bean
@@ -53,6 +60,18 @@ public class SecurityConfiguration {
                 )
 
 
+                // Missing/expired/invalid JWT is 401; an authenticated user
+                // lacking the required role is 403. Keep all role rules intact.
+                .exceptionHandling(exceptions -> exceptions
+                        .authenticationEntryPoint((request, response, error) -> {
+                            response.setHeader("WWW-Authenticate", "Bearer");
+                            writeSecurityError(response, 401, "UNAUTHENTICATED",
+                                    "Phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.");
+                        })
+                        .accessDeniedHandler((request, response, error) ->
+                                writeSecurityError(response, 403, "FORBIDDEN",
+                                        "Tài khoản không có quyền thực hiện chức năng này.")))
+                
                 // =================================================
                 // AUTHORIZATION
                 // =================================================
@@ -92,6 +111,9 @@ public class SecurityConfiguration {
                                 .permitAll()
 
 
+                                .requestMatchers("/api/v1/admin/management/users", "/api/v1/admin/management/users/**")
+                                .hasRole("SYSTEM_ADMIN")
+
                                 // =================================
                                 // SYSTEM ADMIN
                                 // UNIVERSITY ADMIN
@@ -109,7 +131,7 @@ public class SecurityConfiguration {
                                 // CANDIDATE ONLY
                                 // =================================
                                 .requestMatchers(
-                                        "/api/v1/candidates/**"
+                                        "/api/v1/candidates/**", "/api/v1/candidate/**"
                                 )
                                 .hasRole(
                                         "CANDIDATE"
@@ -151,6 +173,15 @@ public class SecurityConfiguration {
         return http.build();
     }
 
+
+    private void writeSecurityError(HttpServletResponse response, int status, String code, String message) throws IOException {
+        if (response.isCommitted()) return;
+        response.setStatus(status);
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        objectMapper.writeValue(response.getOutputStream(),
+                new ApiErrorResponse(false, code, message, Map.of(), Instant.now()));
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {

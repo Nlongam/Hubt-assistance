@@ -53,6 +53,10 @@ private final CandidateCodeGenerator
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
+        if (request.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalArgumentException("Mật khẩu tối đa 72 byte.");
+        }
+
 
         String email = request.email()
                 .trim()

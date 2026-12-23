@@ -16,372 +16,114 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import lombok.extern.slf4j.Slf4j;
+
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Locale;
-@Slf4j
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class PasswordResetService {
-
     private final UserRepository userRepository;
-
-    private final PasswordResetTokenRepository
-            tokenRepository;
-
-    private final SecureTokenGenerator
-            secureTokenGenerator;
-
+    private final PasswordResetTokenRepository tokenRepository;
+    private final SecureTokenGenerator secureTokenGenerator;
     private final OtpGenerator otpGenerator;
+    private final PasswordResetMailService mailService;
+    private final PasswordEncoder passwordEncoder;
+    private final RefreshTokenService refreshTokenService;
 
-    private final PasswordResetMailService
-            mailService;
-
-    private final PasswordEncoder
-            passwordEncoder;
-
-    private final RefreshTokenService
-            refreshTokenService;
-
-    @Value(
-            "${app.auth.password-reset-otp-expiration:300000}"
-    )
+    @Value("${app.auth.password-reset-otp-expiration:300000}")
     private long otpExpiration;
-
-    @Value(
-            "${app.auth.password-reset-session-expiration:600000}"
-    )
+    @Value("${app.auth.password-reset-session-expiration:600000}")
     private long resetSessionExpiration;
-
-    @Value(
-            "${app.auth.password-reset-max-attempts:5}"
-    )
+    @Value("${app.auth.password-reset-max-attempts:5}")
     private int maxAttempts;
 
-
-    // =========================================================
-    // FORGOT PASSWORD
-    // =========================================================
-
-  @Transactional
-public void requestReset(
-        String requestEmail,
-        String ipAddress
-) {
-
-    String email = requestEmail
-            .trim()
-            .toLowerCase(Locale.ROOT);
-
-    log.info(
-            "Forgot password request for email: {}",
-            email
-    );
-
-    userRepository
-            .findByEmailIgnoreCaseAndDeletedAtIsNull(
-                    email
-            )
-            .ifPresentOrElse(
-
-                    user -> {
-
-                        log.info(
-                                "Đã tìm thấy user: id={}, email={}",
-                                user.getId(),
-                                user.getEmail()
-                        );
-
-                        createOtp(
-                                user,
-                                ipAddress
-                        );
-                    },
-
-                    () -> log.warn(
-                            "Không tìm thấy user với email: {}",
-                            email
-                    )
-            );
-}
-
-
-   private void createOtp(
-        User user,
-        String ipAddress
-) {
-
-    Instant now = Instant.now();
-
-    log.info(
-            "Bắt đầu tạo OTP cho user: {}",
-            user.getEmail()
-    );
-
-    tokenRepository.invalidateAllUnusedByUserId(
-            user.getId(),
-            now
-    );
-
-    String rawOtp =
-            otpGenerator.generateSixDigitOtp();
-
-    log.info(
-            "Đã sinh OTP cho user {}",
-            user.getEmail()
-    );
-
-    PasswordResetToken token =
-            new PasswordResetToken();
-
-    token.setUser(user);
-
-    token.setOtpHash(
-            secureTokenGenerator.hashToken(
-                    rawOtp
-            )
-    );
-
-    token.setExpiresAt(
-            now.plusMillis(
-                    otpExpiration
-            )
-    );
-
-    token.setFailedAttempts(0);
-    token.setCreatedAt(now);
-    token.setCreatedIp(ipAddress);
-
-    tokenRepository.save(token);
-
-    log.info(
-            "Đã lưu password reset token cho user {}",
-            user.getEmail()
-    );
-
-    log.info(
-            "Chuẩn bị gửi OTP tới {}",
-            user.getEmail()
-    );
-
-    mailService.sendPasswordResetOtp(
-            user.getEmail(),
-            rawOtp
-    );
-
-    log.info(
-            "Hoàn tất gửi OTP tới {}",
-            user.getEmail()
-    );
-}
-
-
-    // =========================================================
-    // VERIFY OTP
-    // =========================================================
-
     @Transactional
-    public VerifyResetOtpResponse verifyOtp(
-            VerifyResetOtpRequest request
-    ) {
+    public void requestReset(String requestEmail, String ipAddress) {
+        mailService.checkConfiguration();
+        // Serialize password-reset operations on this user to prevent parallel OTP issuance.
+        userRepository.findResetUserByEmailForUpdate(normalize(requestEmail)).ifPresent(user -> {
+            Instant now = Instant.now();
+            // Return the same generic accepted response for an unknown or recently requested address.
+            if (tokenRepository.findTopByUserIdOrderByCreatedAtDesc(user.getId())
+                    .filter(t -> t.getCreatedAt().plusSeconds(60).isAfter(now)).isPresent()) return;
+            tokenRepository.invalidateAllUnusedByUserId(user.getId(), now);
+            String otp = otpGenerator.generateSixDigitOtp();
+            PasswordResetToken token = new PasswordResetToken();
+            token.setUser(user);
+            token.setOtpHash(passwordEncoder.encode(otp));
+            token.setExpiresAt(now.plusMillis(otpExpiration));
+            token.setFailedAttempts(0);
+            token.setCreatedAt(now);
+            token.setCreatedIp(ipAddress == null ? null : ipAddress.substring(0, Math.min(64, ipAddress.length())));
+            // Flush DB errors before sending. SMTP failure rolls back creation and invalidation.
+            tokenRepository.saveAndFlush(token);
+            mailService.sendPasswordResetOtp(user.getEmail(), otp);
+        });
+    }
 
-        String email = request.email()
-                .trim()
-                .toLowerCase(Locale.ROOT);
-
-        User user = userRepository
-                .findByEmailIgnoreCaseAndDeletedAtIsNull(
-                        email
-                )
-                .orElseThrow(
-                        () -> new BusinessException(
-                                "RESET_OTP_INVALID",
-                                "OTP không hợp lệ"
-                        )
-                );
-
-        PasswordResetToken token =
-                tokenRepository
-                        .findTopByUserIdAndUsedAtIsNullOrderByCreatedAtDesc(
-                                user.getId()
-                        )
-                        .orElseThrow(
-                                () -> new BusinessException(
-                                        "RESET_OTP_INVALID",
-                                        "OTP không hợp lệ"
-                                )
-                        );
-
-        if (token.isUsed()) {
-
-            throw new BusinessException(
-                    "RESET_OTP_USED",
-                    "OTP đã được sử dụng"
-            );
+    // A failed OTP must commit its attempt counter, not roll it back with the business error.
+    @Transactional(noRollbackFor = BusinessException.class)
+    public VerifyResetOtpResponse verifyOtp(VerifyResetOtpRequest request) {
+        User user = userRepository.findResetUserByEmailForUpdate(normalize(request.email()))
+                .orElseThrow(PasswordResetService::invalidOtp);
+        PasswordResetToken token = tokenRepository.findTopByUserIdAndUsedAtIsNullOrderByCreatedAtDesc(user.getId())
+                .orElseThrow(PasswordResetService::invalidOtp);
+        if (token.isUsed() || token.isVerified()) {
+            throw new BusinessException("RESET_OTP_USED", "Mã OTP đã được sử dụng. Vui lòng yêu cầu mã mới.");
         }
-
         if (token.isOtpExpired()) {
-
-            throw new BusinessException(
-                    "RESET_OTP_EXPIRED",
-                    "OTP đã hết hạn"
-            );
+            throw new BusinessException("RESET_OTP_EXPIRED", "Mã OTP đã hết hạn. Vui lòng yêu cầu mã mới.");
         }
-
-        if (token.getFailedAttempts()
-                >= maxAttempts) {
-
-            throw new BusinessException(
-                    "RESET_OTP_ATTEMPTS_EXCEEDED",
-                    "Bạn đã nhập sai OTP quá nhiều lần"
-            );
+        if (token.getFailedAttempts() >= maxAttempts) {
+            throw new BusinessException("RESET_OTP_ATTEMPTS_EXCEEDED", "Bạn đã nhập sai mã quá nhiều lần. Hãy yêu cầu mã mới.");
         }
-
-        String requestOtpHash =
-                secureTokenGenerator.hashToken(
-                        request.otp()
-                );
-
-        if (!requestOtpHash.equals(
-                token.getOtpHash()
-        )) {
-
-            token.setFailedAttempts(
-                    token.getFailedAttempts() + 1
-            );
-
+        // Old versions used SHA-256; require a fresh code rather than accepting legacy OTPs.
+        String hash = token.getOtpHash();
+        if (hash == null || !hash.startsWith("$2") || !passwordEncoder.matches(request.otp(), hash)) {
+            token.setFailedAttempts(token.getFailedAttempts() + 1);
             tokenRepository.save(token);
-
-            throw new BusinessException(
-                    "RESET_OTP_INVALID",
-                    "OTP không chính xác"
-            );
+            throw invalidOtp();
         }
-
         Instant now = Instant.now();
-
+        String rawResetToken = secureTokenGenerator.generateToken();
         token.setVerifiedAt(now);
-
-        // Sinh reset token mạnh sau khi OTP đúng
-        String rawResetToken =
-                secureTokenGenerator.generateToken();
-
-        token.setResetTokenHash(
-                secureTokenGenerator.hashToken(
-                        rawResetToken
-                )
-        );
-
-        token.setResetTokenExpiresAt(
-                now.plusMillis(
-                        resetSessionExpiration
-                )
-        );
-
+        token.setResetTokenHash(secureTokenGenerator.hashToken(rawResetToken));
+        token.setResetTokenExpiresAt(now.plusMillis(resetSessionExpiration));
         tokenRepository.save(token);
-
-        return new VerifyResetOtpResponse(
-                rawResetToken,
-                resetSessionExpiration / 1000
-        );
+        return new VerifyResetOtpResponse(rawResetToken, resetSessionExpiration / 1000);
     }
-
-
-    // =========================================================
-    // RESET PASSWORD
-    // =========================================================
 
     @Transactional
-    public void resetPassword(
-            ResetPasswordRequest request
-    ) {
-
-        if (!request.newPassword()
-                .equals(
-                        request.confirmPassword()
-                )) {
-
-            throw new BusinessException(
-                    "PASSWORD_CONFIRMATION_MISMATCH",
-                    "Xác nhận mật khẩu không khớp"
-            );
+    public void resetPassword(ResetPasswordRequest request) {
+        if (!request.newPassword().equals(request.confirmPassword())) {
+            throw new BusinessException("PASSWORD_CONFIRMATION_MISMATCH", "Xác nhận mật khẩu không khớp");
         }
-
-        String resetTokenHash =
-                secureTokenGenerator.hashToken(
-                        request.token()
-                );
-
-        PasswordResetToken resetToken =
-                tokenRepository
-                        .findByResetTokenHashAndUsedAtIsNull(
-                                resetTokenHash
-                        )
-                        .orElseThrow(
-                                () -> new BusinessException(
-                                        "INVALID_RESET_TOKEN",
-                                        "Reset token không hợp lệ"
-                                )
-                        );
-
-        if (!resetToken.isVerified()) {
-
-            throw new BusinessException(
-                    "RESET_OTP_NOT_VERIFIED",
-                    "OTP chưa được xác thực"
-            );
+        if (request.newPassword().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new BusinessException("PASSWORD_TOO_LONG", "Mật khẩu tối đa 72 byte.");
         }
-
-        if (resetToken.isResetTokenExpired()) {
-
-            throw new BusinessException(
-                    "RESET_TOKEN_EXPIRED",
-                    "Phiên đặt lại mật khẩu đã hết hạn"
-            );
+        String hash = secureTokenGenerator.hashToken(request.token());
+        // Resolve the owner without caching the token entity; acquire the same user lock first.
+        UUID userId = tokenRepository.findResetUserId(hash).orElseThrow(PasswordResetService::invalidResetToken);
+        User user = userRepository.findResetUserByIdForUpdate(userId).orElseThrow(PasswordResetService::invalidResetToken);
+        PasswordResetToken token = tokenRepository.findByResetTokenHashAndUsedAtIsNull(hash)
+                .orElseThrow(PasswordResetService::invalidResetToken);
+        if (!token.isVerified() || token.isUsed() || token.isResetTokenExpired()) {
+            throw new BusinessException("RESET_TOKEN_EXPIRED", "Phiên đặt lại mật khẩu đã hết hạn. Hãy yêu cầu mã mới.");
         }
-
-        if (resetToken.isUsed()) {
-
-            throw new BusinessException(
-                    "RESET_TOKEN_USED",
-                    "Reset token đã được sử dụng"
-            );
+        if (passwordEncoder.matches(request.newPassword(), user.getPasswordHash())) {
+            throw new BusinessException("PASSWORD_NOT_CHANGED", "Mật khẩu mới phải khác mật khẩu hiện tại");
         }
-
-        User user =
-                resetToken.getUser();
-
-        if (passwordEncoder.matches(
-                request.newPassword(),
-                user.getPasswordHash()
-        )) {
-
-            throw new BusinessException(
-                    "PASSWORD_NOT_CHANGED",
-                    "Mật khẩu mới phải khác mật khẩu hiện tại"
-            );
-        }
-
-        user.setPasswordHash(
-                passwordEncoder.encode(
-                        request.newPassword()
-                )
-        );
-
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
         userRepository.save(user);
-
-        resetToken.setUsedAt(
-                Instant.now()
-        );
-
-        tokenRepository.save(
-                resetToken
-        );
-
-        // Bắt đăng nhập lại toàn bộ thiết bị
-        refreshTokenService
-                .revokeAllByUserId(
-                        user.getId()
-                );
+        token.setUsedAt(Instant.now());
+        tokenRepository.save(token);
+        refreshTokenService.revokeAllByUserId(user.getId());
     }
+
+    private static String normalize(String email) { return email.trim().toLowerCase(Locale.ROOT); }
+    private static BusinessException invalidOtp() { return new BusinessException("RESET_OTP_INVALID", "Mã OTP không chính xác hoặc không còn hiệu lực."); }
+    private static BusinessException invalidResetToken() { return new BusinessException("INVALID_RESET_TOKEN", "Phiên đặt lại mật khẩu không hợp lệ hoặc đã hết hạn."); }
 }
